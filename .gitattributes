@@ -1,0 +1,10 @@
+# 统一使用 LF 换行符（Windows 批处理脚本保持 CRLF）
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# 自动构建聚合产物与内联数据模块，不计入仓库手写语言统计
+LINK-OS_全能小手机.js linguist-generated=true
+LINK-OS脚本.json linguist-generated=true
+index.html linguist-generated=true
+core/tiffany-assets.js linguist-generated=true
+core/voice-pack.json linguist-generated=true

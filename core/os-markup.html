@@ -1,0 +1,839 @@
+<div id="phone" data-theme="watercolor" data-wall="default">
+  <button class="tiffany-unbox-fx" id="tiffany-unbox-fx" type="button" aria-label="跳过开箱动画">
+    <span class="tuf-bloom" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </span>
+    <span class="tuf-lid" aria-hidden="true">
+      <span class="tuf-ribbon-v"></span>
+      <span class="tuf-ribbon-h"></span>
+      <svg class="tuf-bow" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="tuf-face" x2=".93" y2=".32">
+            <stop stop-color="#96acb5"/><stop offset=".12" stop-color="#e8f0f1"/>
+            <stop offset=".3" stop-color="#fffef8"/><stop offset=".53" stop-color="#e1eaec"/>
+            <stop offset=".68" stop-color="#fffdf4"/><stop offset=".82" stop-color="#c4d3d9"/>
+            <stop offset="1" stop-color="#78939d"/>
+          </linearGradient>
+          <linearGradient id="tuf-fold" x2=".12" y2="1">
+            <stop stop-color="#587580"/><stop offset=".4" stop-color="#a9bcc5"/>
+            <stop offset=".76" stop-color="#f7fbfa"/><stop offset="1" stop-color="#a4b8c0"/>
+          </linearGradient>
+          <linearGradient id="tuf-streamer" x1=".24" y1=".04" x2=".76" y2=".96">
+            <stop stop-color="#829da9"/><stop offset=".23" stop-color="#fffdf5"/>
+            <stop offset=".5" stop-color="#d1dee1"/><stop offset=".74" stop-color="#fff"/>
+            <stop offset="1" stop-color="#adbec8"/>
+          </linearGradient>
+          <g id="tuf-loop">
+            <path fill="url(#tuf-fold)" d="M149 111C105 76 35 49 24 91S87 163 151 130Z"/>
+            <path fill="url(#tuf-face)" stroke="#fff" stroke-opacity=".65" d="M154 113C106 73 54 29 33 60Q19 79 24 110C31 78 86 122 151 130Z"/>
+            <path fill="#fff" opacity=".68" d="M29 78Q42 18 140 106Q47 25 29 78M25 109Q31 84 103 116Q33 89 25 109"/>
+            <path fill="#78949d" opacity=".44" d="M152 116Q137 111 99 88Q132 113 149 120M147 124L113 117L146 127"/>
+            <path fill="#faffff" d="M35 123Q66 142 139 130Q72 148 35 123"/>
+          </g>
+          <g id="tuf-tail">
+            <path fill="url(#tuf-streamer)" stroke="#fff" stroke-opacity=".55" d="M162 123C111 112 102 176 44 173L67 193L59 218C127 200 115 144 168 134Z"/>
+            <path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" d="M151 126C111 124 102 176 51 176M156 133C114 139 119 196 64 213"/>
+            <path fill="#7996a4" opacity=".28" d="M144 128Q119 129 101 172Q125 138 151 132"/>
+          </g>
+        </defs>
+        <g class="bow-tail-l"><use href="#tuf-tail"/></g>
+        <g class="bow-tail-r"><use href="#tuf-tail" transform="translate(320 0) scale(-1 1)"/></g>
+        <g class="bow-left"><use href="#tuf-loop"/></g>
+        <g class="bow-right"><use href="#tuf-loop" transform="translate(320 0) scale(-1 1)"/></g>
+        <g class="bow-knot">
+          <path d="M141 106Q159 96 180 106Q175 121 179 138Q157 145 141 136Q145 118 141 106" fill="url(#tuf-face)" stroke="#fff" stroke-opacity=".6"/>
+          <path d="M144 107Q161 102 177 108Q160 99 144 107M144 134Q159 141 176 136Q160 144 144 134" fill="#fff"/>
+        </g>
+      </svg>
+    </span>
+  </button>
+  <!-- 顶部状态栏 + 涂鸦风灵动岛 -->
+  <header class="os-statusbar" id="os-drag-bar">
+    <div class="sb-left">
+      <span class="sb-time" id="sb-time">16:00</span>
+      <span class="sb-net" id="sb-net" title="酒馆 / 副 API 连接状态"><i></i><span id="sb-net-txt">本地</span></span>
+    </div>
+
+    <button class="island" id="os-island" type="button" aria-label="灵动岛实时状态">
+      <span class="island-dot"></span>
+      <span class="island-txt" id="island-txt">LINK·OS</span>
+    </button>
+
+    <div class="sb-right">
+      <button class="sb-btn" id="btn-os-fit" type="button" title="切换浮窗 / 全屏">⤢</button>
+      <button class="sb-btn close" id="btn-os-hide" type="button" title="收起小手机" style="display:none">✕</button>
+    </div>
+  </header>
+
+  <!-- 灵动岛实时活动浮层 -->
+  <div class="island-pop" id="island-pop" hidden>
+    <div class="ip-hd">
+      <span>✦ 后台活跃与感官通道</span>
+      <button class="btn sm danger" id="ip-panic" type="button">■ 全部急停</button>
+    </div>
+    <div class="ip-list" id="ip-list"></div>
+  </div>
+
+  <!-- 手机屏幕主体区 -->
+  <main class="os-body">
+    <!-- 桌面主屏 -->
+    <section class="os-home" id="os-home">
+      <!-- 顶部冰蓝水彩涂鸦状态卡片 -->
+      <div class="hero-widget">
+        <div class="hw-top">
+          <div class="hw-brand">
+            <button class="hw-emblem" id="hw-emblem" type="button" title="点击切换水彩小徽标"></button>
+            <div class="hw-titles">
+              <div class="hw-title-row">
+                <b>LINK·Phone</b>
+                <span class="hw-ribbon-tag" id="hw-theme-tag">冰蓝水彩</span>
+              </div>
+              <span id="hw-char">当前角色：自动读取酒馆角色卡</span>
+            </div>
+          </div>
+          <button class="btn sm pri" id="hw-quick-sync" type="button" title="将统一 API 与 Drama-3 语音同步给所有已启动 App">同步</button>
+        </div>
+        <div class="hw-bubble" id="hw-bubble">
+          <span id="hw-mood-txt">LINK 家族已装机 · 方案 C 水彩统一皮肤 &amp; 离线提示音</span>
+        </div>
+        <div class="hw-pills">
+          <button class="hw-pill" id="pill-api" type="button"><em></em><span id="pill-api-txt">酒馆通道</span></button>
+          <button class="hw-pill pink" id="pill-tts" type="button"><em></em><span id="pill-tts-txt">TTS：Drama-3</span></button>
+          <button class="hw-pill ok" id="pill-wb" type="button"><em></em><span id="pill-wb-txt">世界书：防冲突智能</span></button>
+        </div>
+      </div>
+
+      <!-- 离线系统语音提示包快捷条 -->
+      <div class="voice-mini" id="voice-mini">
+        <div class="vm-dot">🔊</div>
+        <div class="vm-info">
+          <b id="vm-title">系统语音提示包 · 已静音</b>
+          <span id="vm-sub">默认静音 · 点右侧开关开启离线语音播报</span>
+        </div>
+        <button class="btn sm" id="vm-toggle" type="button">关</button>
+        <button class="vm-act" id="vm-btn" type="button">试听</button>
+      </div>
+
+      <div class="sec-lbl">
+        <span class="sec-tag">LINK 家族玩具</span>
+        <span id="lbl-app-count">5 款已装机 · 1 空位</span>
+      </div>
+      <div class="app-grid" id="grid-family"></div>
+
+      <div class="sec-lbl">
+        <span class="sec-tag">系统与扩展</span>
+        <span>统一托管</span>
+      </div>
+      <div class="app-grid" id="grid-system"></div>
+    </section>
+
+    <!-- 嵌入式 App 运行视口 -->
+    <section class="os-appstage" id="os-appstage" hidden>
+      <div class="app-navstrip">
+        <div class="an-left">
+          <button class="an-pill" id="an-home" type="button">⌂ 桌面</button>
+          <span class="an-title" id="an-title">App</span>
+        </div>
+        <div class="an-right">
+          <button class="an-pill" id="an-skin" type="button" title="切换统一皮肤 / App 原生皮肤">🎨 水彩</button>
+          <button class="an-pill an-ico" id="an-speak-last" type="button" title="用实时 TTS 朗读最近一条回复">🔊</button>
+          <button class="an-pill an-ico" id="an-settings" type="button" title="打开统一设置">⚙</button>
+          <button class="an-pill an-ico danger" id="an-kill" type="button" title="彻底关闭此 App 释放后台">✕</button>
+        </div>
+      </div>
+      <div class="app-mount" id="app-mount"></div>
+    </section>
+
+    <!-- ==================== 系统应用 1：系统设置（统一 API & 总控） ==================== -->
+    <section class="sys-view" id="view-settings" hidden>
+      <div class="sys-hd">
+        <h2>⚙ LINK·OS 系统设置</h2>
+        <button class="sys-back" data-close-sys type="button">返回桌面</button>
+      </div>
+      <div class="sys-tabs" id="set-tabs">
+        <button class="sys-tab on" data-stab="tavern" type="button">酒馆总控</button>
+        <button class="sys-tab" data-stab="subapi" type="button">独立副 API</button>
+        <button class="sys-tab" data-stab="appear" type="button">主题外观</button>
+        <button class="sys-tab" data-stab="backup" type="button">数据与日志</button>
+      </div>
+      <div class="sys-scroll">
+        <!-- Tab 1: 酒馆总控 -->
+        <div class="stab-pane" data-spane="tavern">
+          <div class="card">
+            <h3>酒馆联动总控 <small id="st-bridge-badge">检测中</small></h3>
+            <p class="hint">在这里修改后，会自动同步到全部已装机的 LINK 家族 App，无需挨个点开配置。</p>
+            <div class="field">
+              <label>全局「对方是谁」（留空自动读取酒馆当前角色卡）</label>
+              <input class="inp" id="cfg-holder" type="text" placeholder="例如：斯旺 / 多人卡指定目标名">
+            </div>
+            <div class="field">
+              <label>统一发送通道（generate 更稳，/trigger 走酒馆原生流程）</label>
+              <div class="chips" id="chips-sendmode">
+                <button class="chip" data-val="generate" type="button">生成通道 generate（推荐）</button>
+                <button class="chip" data-val="slash" type="button">原生斜杠 /trigger</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>全局状态注入总闸</b>
+                <span>关闭后一键屏蔽所有玩具向提示词注入状态快照</span>
+              </div>
+              <button class="sw" id="sw-inject" type="button" aria-label="状态注入总闸"></button>
+            </div>
+            <div class="field">
+              <label>世界书与注入防冲突调度</label>
+              <div class="chips" id="chips-wb">
+                <button class="chip" data-val="smart" type="button">智能防冲突（推荐）</button>
+                <button class="chip" data-val="focused" type="button">仅前台 App 允许写入</button>
+                <button class="chip" data-val="all" type="button">全部自由写入</button>
+                <button class="chip" data-val="off" type="button">全部禁止自动建书</button>
+              </div>
+              <p class="hint">「智能防冲突」仅允许处于运行或前台的玩具注入提示词，避免同时装多本世界书互相打架。</p>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>全局触觉震动（安卓 / 支持设备）</b>
+                <span>一键控制全机按键反馈与 App 震动</span>
+              </div>
+              <button class="sw" id="sw-haptic" type="button" aria-label="全局触觉震动"></button>
+            </div>
+            <div class="field">
+              <label><span>防并发最小冷却（秒）</span><b id="lbl-cd">4s</b></label>
+              <input class="rng" id="cfg-cd" type="range" min="0" max="30" step="1" value="4">
+            </div>
+            <div class="btn-row">
+              <button class="btn pri full" id="btn-apply-tavern" type="button">保存并立即同步到全部 App</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>活跃注入与世界书监控 <small id="lbl-inj-cnt">0 项</small></h3>
+            <div class="log-box" id="inj-monitor">尚未记录活跃注入。</div>
+            <div class="btn-row">
+              <button class="btn sm danger" id="btn-clear-inj" type="button">清理全部托管注入</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 独立副 API -->
+        <div class="stab-pane" data-spane="subapi" hidden>
+          <div class="card">
+            <h3>独立副 API（OpenAI 兼容直连） <small id="sub-status-lbl">未启用</small></h3>
+            <p class="hint">启用后可将轻任务（哄睡、心声、语音重写）或全部玩具请求分流到独立低价高速模型；本地浏览器预览时也能直接连真模型试玩全部已装机 App！</p>
+            <div class="row">
+              <div class="row-lbl">
+                <b>启用独立副 API</b>
+                <span>Key 仅保存在当前浏览器 localStorage，不写入聊天变量</span>
+              </div>
+              <button class="sw" id="sw-sub-on" type="button" aria-label="启用独立副 API"></button>
+            </div>
+            <div class="field">
+              <label>分流路由模式</label>
+              <div class="chips" id="chips-sub-route">
+                <button class="chip" data-val="fallback" type="button">离线/本地预览兜底</button>
+                <button class="chip" data-val="raw_only" type="button">轻任务分流（推荐）</button>
+                <button class="chip" data-val="all" type="button">接管全机所有玩具</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>一键填充常用兼容接口</label>
+              <div class="chips" id="chips-sub-presets">
+                <button class="chip" data-preset="deepseek" type="button">DeepSeek</button>
+                <button class="chip" data-preset="openai" type="button">OpenAI</button>
+                <button class="chip" data-preset="kimi" type="button">Kimi</button>
+                <button class="chip" data-preset="gemini" type="button">Gemini 兼容</button>
+                <button class="chip" data-preset="silicon" type="button">硅基流动</button>
+                <button class="chip" data-preset="local" type="button">本地 LM/Ollama</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>API Base URL（到 /v1 为止，自动补全 /chat/completions）</label>
+              <input class="inp" id="sub-url" type="text" placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label>API Key</label>
+              <div class="inp-row">
+                <input class="inp" id="sub-key" type="password" placeholder="sk-..." autocomplete="new-password" spellcheck="false">
+                <button class="btn sm" id="btn-sub-eye" type="button">显/隐</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>模型名称（可手填或点击拉取列表）</label>
+              <div class="inp-row">
+                <input class="inp" id="sub-model" type="text" list="sub-model-list" placeholder="deepseek-chat" autocomplete="off" spellcheck="false">
+                <datalist id="sub-model-list"></datalist>
+                <button class="btn sm" id="btn-sub-models" type="button">拉取模型</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field" style="flex:1">
+                <label><span>温度</span><b id="lbl-sub-temp">0.85</b></label>
+                <input class="rng" id="sub-temp" type="range" min="0" max="1.5" step="0.05" value="0.85">
+              </div>
+              <div class="field" style="flex:1">
+                <label><span>Max Tokens</span><b id="lbl-sub-max">600</b></label>
+                <input class="rng" id="sub-max" type="range" min="100" max="4096" step="50" value="600">
+              </div>
+            </div>
+            <div class="field">
+              <label><span>携带酒馆最近对话上下文楼层数</span><b id="lbl-sub-floors">6 楼</b></label>
+              <input class="rng" id="sub-floors" type="range" min="0" max="20" step="1" value="6">
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>独立回复自动回写到酒馆聊天记录</b>
+                <span>关闭时仅在玩具面板内显示，不污染主线楼层</span>
+              </div>
+              <button class="sw" id="sw-sub-wb" type="button" aria-label="回写酒馆聊天"></button>
+            </div>
+            <div class="field">
+              <label>附加系统提示词（可选）</label>
+              <textarea class="txta" id="sub-sys" placeholder="例如：保持角色人设口吻，精炼生动，不要跳时间。"></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn pri" id="btn-sub-save" type="button" style="flex:1">保存副 API 设置</button>
+              <button class="btn ok" id="btn-sub-test" type="button">测试连通</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 水彩外观 -->
+        <div class="stab-pane" data-spane="appear" hidden>
+          <div class="card">
+            <h3>LINK·Phone 外观主题</h3>
+            <div class="row">
+              <div class="row-lbl">
+                <b>全机 App 统一皮肤（方案 C）</b>
+                <span>开启后，App 跟随手机主题。关闭后，App 恢复原生风格，状态栏随之变色。</span>
+              </div>
+              <button class="sw" id="sw-unify-skin" type="button" aria-label="全机 App 统一皮肤"></button>
+            </div>
+            <div class="chips" id="chips-theme">
+              <button class="chip" data-val="watercolor" type="button">冰蓝水彩（默认）</button>
+              <button class="chip" data-val="rainbow" type="button">彩虹气泡（波普糖果）</button>
+              <button class="chip" data-val="blush" type="button">蜜桃手账</button>
+              <button class="chip" data-val="nightink" type="button">夜空星墨（护眼）</button>
+              <button class="chip" data-val="tiffany" type="button">松石丝缎（轻奢日间）</button>
+              <button class="chip" data-val="tiffany-dark" type="button">午夜丝绒（暗奢护眼）</button>
+            </div>
+            <button class="btn sm" type="button" id="btn-tiffany-replay">🎁 重播开箱</button>
+            <div class="field" id="wall-options">
+              <label>水彩纸面晕染氛围</label>
+              <div class="chips" id="chips-wall">
+                <button class="chip" data-val="default" type="button">冰蓝樱粉</button>
+                <button class="chip" data-val="cloud" type="button">晴空云朵</button>
+                <button class="chip" data-val="sakura" type="button">蜜桃腮红</button>
+                <button class="chip" data-val="grid" type="button">素描白纸</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>酒馆悬浮球偏好（本机生效）</h3>
+            <div class="field">
+              <label>悬浮球尺寸</label>
+              <div class="chips" id="chips-ball-sz">
+                <button class="chip" data-val="44" type="button">小 44px</button>
+                <button class="chip" data-val="58" type="button">中 58px</button>
+                <button class="chip" data-val="72" type="button">大 72px</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>空闲贴边半藏</b>
+                <span>静止几秒自动贴边半透明，避免遮挡酒馆正文</span>
+              </div>
+              <button class="sw" id="sw-ball-tuck" type="button"></button>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>隐藏悬浮球（仅用脚本快捷按钮唤出）</b>
+                <span>适合装了快捷栏 / 火箭菜单的玩家</span>
+              </div>
+              <button class="sw" id="sw-ball-hide" type="button"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: 数据与日志 -->
+        <div class="stab-pane" data-spane="backup" hidden>
+          <div class="card">
+            <h3>配置备份与恢复</h3>
+            <div class="row">
+              <div class="row-lbl">
+                <b>导出时包含 API / TTS 密钥</b>
+                <span>发给朋友前请保持关闭，保护你的 Key 安全</span>
+              </div>
+              <button class="sw" id="sw-exp-sec" type="button"></button>
+            </div>
+            <div class="btn-row">
+              <button class="btn pri" id="btn-export-cfg" type="button" style="flex:1">导出配置 JSON</button>
+              <button class="btn" id="btn-import-cfg" type="button" style="flex:1">导入恢复配置</button>
+              <input id="file-import-cfg" type="file" accept=".json,application/json" hidden>
+            </div>
+            <button class="btn danger sm" id="btn-reset-cfg" type="button">恢复 LINK·OS 默认设置</button>
+          </div>
+          <div class="card">
+            <h3>系统运行诊断日志 <small id="os-log-cnt">0 条</small></h3>
+            <div class="log-box" id="os-log-box"></div>
+            <div class="btn-row">
+              <button class="btn sm" id="btn-copy-log" type="button">复制日志</button>
+              <button class="btn sm danger" id="btn-clear-log" type="button">清空日志</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 系统应用 2：统一语音中心（6 平台 TTS） ==================== -->
+    <section class="sys-view" id="view-voice" hidden>
+      <div class="sys-hd">
+        <h2>🎙 LINK 语音中心</h2>
+        <button class="sys-back" data-close-sys type="button">返回桌面</button>
+      </div>
+      <div class="sys-tabs" id="tts-tabs">
+        <button class="sys-tab on" data-vtab="pack" type="button">系统提示音包</button>
+        <button class="sys-tab" data-vtab="engine" type="button">实时 TTS API</button>
+        <button class="sys-tab" data-vtab="book" type="button">角色音色簿</button>
+        <button class="sys-tab" data-vtab="test" type="button">联播与试音</button>
+      </div>
+      <div class="sys-scroll">
+        <!-- Voice Tab 0: 离线系统语音提示包（Drama-3 预录槽位） -->
+        <div class="vtab-pane" data-vpane="pack">
+          <div class="card">
+            <h3>离线系统语音提示包 <small id="vp-pack-badge">水彩音效</small></h3>
+            <p class="hint">提前用 Drama-3 生成好后直接内嵌进小手机：展开手机、启动各款 App、一键急停时零延迟本地播报，不花 API 额度，也无需开本地语音桥。你也可以点击任意槽位上传自己的 MP3 替换！</p>
+            <div class="row">
+              <div class="row-lbl">
+                <b>启用系统语音 / 提示音播报</b>
+                <span>默认关闭（静音）；开启后开机、切 App 与急停自动本地播报</span>
+              </div>
+              <button class="sw" id="sw-vp-on" type="button"></button>
+            </div>
+            <div class="field" id="vp-pack-field">
+              <label>系统提示音色切换（离线内置，点击即切换并试听）</label>
+              <div class="chips" id="vp-pack-chips"></div>
+            </div>
+            <div class="field">
+              <label><span>提示音音量</span><b id="lbl-vp-vol">85%</b></label>
+              <input class="rng" id="vp-vol" type="range" min="0" max="100" step="5" value="85">
+            </div>
+            <div id="vp-list" style="display:flex;flex-direction:column;gap:7px"></div>
+            <input id="file-vp-slot" type="file" accept="audio/*" hidden>
+          </div>
+        </div>
+
+        <!-- Voice Tab 1: 实时 TTS API（纯云端/反代，免语音桥） -->
+        <div class="vtab-pane" data-vpane="engine" hidden>
+          <div class="card">
+            <h3>实时对话 TTS API <small>免语音桥直连</small></h3>
+            <p class="hint">仅用于 TOY·LINK / SLEEP·LINK 实时把 AI 新写的回复转成语音。全部走浏览器直连云端或反代 API，无需任何本地语音桥，一处填写全机同步。</p>
+            <div class="field">
+              <label>语音合成平台</label>
+              <select class="sel" id="tts-provider">
+                <option value="fish">Fish Audio API（支持 drama-3 / s2-pro / s1）</option>
+                <option value="minimax">MiniMax T2A v2（支持 speech-02 / 2.8 插词）</option>
+                <option value="openai">OpenAI 兼容 TTS（tts-1 / gpt-4o-mini-tts）</option>
+                <option value="local">自定义本地 TTS（GPT-SoVITS / CosyVoice）</option>
+                <option value="custom">自定义中转（自由鉴权头 / 音色字段）</option>
+                <option value="webspeech">浏览器内置语音（免 Key 兜底）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label><span>主音量</span><b id="lbl-tts-vol">90%</b></label>
+              <input class="rng" id="tts-vol" type="range" min="0" max="100" step="5" value="90">
+            </div>
+
+            <!-- Fish Audio Panel -->
+            <div class="tts-sub" data-prov="fish" hidden>
+              <div class="field">
+                <label>接口 Base URL（直连官网或填写支持 CORS 的反代）</label>
+                <input class="inp" id="tts-fish-url" type="text" placeholder="https://api.fish.audio" spellcheck="false">
+              </div>
+              <div class="field">
+                <label>Fish API Key</label>
+                <input class="inp" id="tts-fish-key" type="password" placeholder="API Key" autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label>默认音色 Reference ID</label>
+                <input class="inp" id="tts-fish-ref" type="text" placeholder="32 位角色声线 ID" spellcheck="false">
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>模型</label>
+                  <input class="inp" id="tts-fish-model" type="text" list="fish-models" placeholder="s1 / s2-pro">
+                  <datalist id="fish-models">
+                    <option value="drama-3"></option>
+                    <option value="s2-pro"></option>
+                    <option value="s2.1-pro-free"></option>
+                    <option value="s1"></option>
+                  </datalist>
+                </div>
+                <div class="field" style="flex:1">
+                  <label><span>语速</span><b id="lbl-fish-spd">0.90</b></label>
+                  <input class="rng" id="tts-fish-spd" type="range" min="0.5" max="1.5" step="0.05" value="0.90">
+                </div>
+              </div>
+            </div>
+
+            <!-- MiniMax Panel -->
+            <div class="tts-sub" data-prov="minimax" hidden>
+              <div class="field">
+                <label>接口地址</label>
+                <input class="inp" id="tts-mm-url" type="text" placeholder="https://api.minimax.chat/v1/t2a_v2" spellcheck="false">
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>API Key</label>
+                  <input class="inp" id="tts-mm-key" type="password" placeholder="eyJ..." autocomplete="new-password">
+                </div>
+                <div class="field" style="flex:1">
+                  <label>Group ID</label>
+                  <input class="inp" id="tts-mm-gid" type="text" placeholder="GroupId" spellcheck="false">
+                </div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>模型</label>
+                  <input class="inp" id="tts-mm-model" type="text" placeholder="speech-02-hd">
+                </div>
+                <div class="field" style="flex:1">
+                  <label>音色 voice_id</label>
+                  <input class="inp" id="tts-mm-voice" type="text" placeholder="female-shaonv">
+                </div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>情绪</label>
+                  <select class="sel" id="tts-mm-emo">
+                    <option value="calm">calm 平静</option>
+                    <option value="happy">happy 愉悦</option>
+                    <option value="sad">sad 轻柔</option>
+                    <option value="neutral">neutral 自然</option>
+                  </select>
+                </div>
+                <div class="field" style="flex:1">
+                  <label><span>语速</span><b id="lbl-mm-spd">0.90</b></label>
+                  <input class="rng" id="tts-mm-spd" type="range" min="0.5" max="1.5" step="0.05" value="0.90">
+                </div>
+              </div>
+            </div>
+
+            <!-- OpenAI TTS Panel -->
+            <div class="tts-sub" data-prov="openai" hidden>
+              <div class="field">
+                <label>接口地址</label>
+                <input class="inp" id="tts-oai-url" type="text" placeholder="https://api.openai.com/v1/audio/speech" spellcheck="false">
+              </div>
+              <div class="field">
+                <label>API Key</label>
+                <input class="inp" id="tts-oai-key" type="password" placeholder="sk-..." autocomplete="new-password">
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>模型</label>
+                  <input class="inp" id="tts-oai-model" type="text" placeholder="tts-1">
+                </div>
+                <div class="field" style="flex:1">
+                  <label>音色 voice</label>
+                  <input class="inp" id="tts-oai-voice" type="text" placeholder="nova">
+                </div>
+              </div>
+              <div class="field">
+                <label><span>语速</span><b id="lbl-oai-spd">0.95</b></label>
+                <input class="rng" id="tts-oai-spd" type="range" min="0.5" max="1.5" step="0.05" value="0.95">
+              </div>
+            </div>
+
+            <!-- Local TTS Panel -->
+            <div class="tts-sub" data-prov="local" hidden>
+              <div class="field">
+                <label>本地引擎预设</label>
+                <div class="chips" id="chips-local-preset">
+                  <button class="chip" data-lp="gptsovits" type="button">GPT-SoVITS</button>
+                  <button class="chip" data-lp="cosyvoice" type="button">CosyVoice</button>
+                  <button class="chip" data-lp="fish-local" type="button">Fish Speech 本地</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>端点 URL</label>
+                <input class="inp" id="tts-loc-url" type="text" placeholder="http://127.0.0.1:9880/tts" spellcheck="false">
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>请求方法</label>
+                  <select class="sel" id="tts-loc-method">
+                    <option value="POST">POST</option>
+                    <option value="GET">GET</option>
+                  </select>
+                </div>
+                <div class="field" style="flex:1">
+                  <label>音色 / 参考名</label>
+                  <input class="inp" id="tts-loc-voice" type="text" placeholder="可选">
+                </div>
+              </div>
+              <div class="field">
+                <label>POST Body 模板（支持 {{text}} {{voice}} {{speed}}）</label>
+                <textarea class="txta" id="tts-loc-body"></textarea>
+              </div>
+            </div>
+
+            <!-- Custom Relay Panel -->
+            <div class="tts-sub" data-prov="custom" hidden>
+              <div class="field">
+                <label>完整合成地址</label>
+                <input class="inp" id="tts-cus-url" type="text" placeholder="https://your-relay.example/v1/tts" spellcheck="false">
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>令牌 Key</label>
+                  <input class="inp" id="tts-cus-key" type="password" autocomplete="new-password">
+                </div>
+                <div class="field" style="width:110px">
+                  <label>鉴权方式</label>
+                  <select class="sel" id="tts-cus-auth">
+                    <option value="bearer">Bearer</option>
+                    <option value="x-api-key">x-api-key</option>
+                    <option value="raw">裸值</option>
+                    <option value="none">不带</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>模型名</label>
+                  <input class="inp" id="tts-cus-model" type="text" placeholder="s1">
+                </div>
+                <div class="field" style="flex:1">
+                  <label>音色 ID</label>
+                  <input class="inp" id="tts-cus-voice" type="text" placeholder="reference_id 值">
+                </div>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label>模型请求头名</label>
+                  <input class="inp" id="tts-cus-mhdr" type="text" placeholder="model">
+                </div>
+                <div class="field" style="flex:1">
+                  <label>音色字段名</label>
+                  <input class="inp" id="tts-cus-vfield" type="text" placeholder="reference_id">
+                </div>
+              </div>
+            </div>
+
+            <!-- Web Speech Panel -->
+            <div class="tts-sub" data-prov="webspeech" hidden>
+              <div class="field">
+                <label>浏览器语音列表</label>
+                <select class="sel" id="tts-ws-voice"></select>
+              </div>
+              <div class="row">
+                <div class="field" style="flex:1">
+                  <label><span>语速</span><b id="lbl-ws-rate">0.90</b></label>
+                  <input class="rng" id="tts-ws-rate" type="range" min="0.5" max="1.6" step="0.05" value="0.90">
+                </div>
+                <div class="field" style="flex:1">
+                  <label><span>音调</span><b id="lbl-ws-pitch">1.00</b></label>
+                  <input class="rng" id="tts-ws-pitch" type="range" min="0.5" max="1.6" step="0.05" value="1.00">
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn pri full" id="btn-tts-save" type="button">保存并同步给全机 App</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Tab 2: 角色音色簿 -->
+        <div class="vtab-pane" data-vpane="book" hidden>
+          <div class="card">
+            <h3>按角色记忆专属声线 <small id="vb-cur-char">当前角色</small></h3>
+            <p class="hint">给当前角色绑定专属音色 ID 后，切换不同角色卡时全机所有玩具都会自动切到对应声线。</p>
+            <div class="field">
+              <label>当前角色主声线 ID（Fish Reference ID / MiniMax voice_id / OpenAI voice）</label>
+              <input class="inp" id="vb-main-id" type="text" placeholder="留空使用全局默认音色" spellcheck="false">
+            </div>
+            <div class="field">
+              <label>反转/调教副声线 ID（可选，TOY·LINK 反转时优先用）</label>
+              <input class="inp" id="vb-alt-id" type="text" placeholder="留空与主声线一致" spellcheck="false">
+            </div>
+            <div class="btn-row">
+              <button class="btn pri" id="btn-vb-bind" type="button" style="flex:1">绑定到当前角色</button>
+              <button class="btn sm danger" id="btn-vb-unbind" type="button">解除绑定</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>音色收藏簿 <small id="vb-cnt">0 条</small></h3>
+            <div class="inp-row">
+              <input class="inp" id="vb-new-name" type="text" placeholder="音色备注名（如：斯旺温柔声）">
+              <input class="inp" id="vb-new-id" type="text" placeholder="音色 ID">
+              <button class="btn sm ok" id="btn-vb-add" type="button">+ 存</button>
+            </div>
+            <div id="vb-list" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+        </div>
+
+        <!-- Voice Tab 4: 全机联播与实时 TTS 试音 -->
+        <div class="vtab-pane" data-vpane="test" hidden>
+          <div class="card">
+            <h3>跨 App 统一实时语音托管</h3>
+            <div class="row">
+              <div class="row-lbl">
+                <b>同步托管 SLEEP·LINK 与 TOY·LINK 的 TTS 设置</b>
+                <span>开启后，在「实时 TTS API」改一次 Key/音色即可双端生效</span>
+              </div>
+              <button class="sw" id="sw-tts-sync" type="button"></button>
+            </div>
+            <div class="field">
+              <label>为无内置语音的 App 自动朗读回复（催眠 / 打屁股 / AKUMA·LINK 恶魔果实）</label>
+              <div class="chips" id="chips-auto-read">
+                <button class="chip" data-val="off" type="button">关闭（仅手动点朗读）</button>
+                <button class="chip" data-val="dialogue" type="button">仅念引号对白</button>
+                <button class="chip" data-val="heart" type="button">仅念角色心声</button>
+                <button class="chip" data-val="all" type="button">朗读清洗后正文</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>朗读前剥离星号动作与思考块</b>
+                <span>去掉 *动作*、&lt;think&gt;、HTML 标签，只留纯净口语</span>
+              </div>
+              <button class="sw" id="sw-tts-clean" type="button"></button>
+            </div>
+            <div class="row">
+              <div class="row-lbl">
+                <b>Fish 平台保留 [情绪/呼吸] 标记</b>
+                <span>s1 模型自动转圆括号，非 Fish 平台自动剥离</span>
+              </div>
+              <button class="sw" id="sw-tts-tags" type="button"></button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>实时 TTS API 试音台</h3>
+            <textarea class="txta" id="tts-test-text" style="font-family:var(--font)">[soft] 欢迎使用 LINK·OS 感官终端，实时语音接口连接测试中。</textarea>
+            <div class="chips" id="chips-d3-tags">
+              <button class="chip" data-tag="[soft]" type="button">+ [soft]</button>
+              <button class="chip" data-tag="[gentle]" type="button">+ [gentle]</button>
+              <button class="chip" data-tag="[whisper]" type="button">+ [whisper]</button>
+              <button class="chip" data-tag="[chuckle]" type="button">+ [chuckle]</button>
+              <button class="chip" data-tag="[breath]" type="button">+ [breath]</button>
+              <button class="chip" data-tag="[sigh]" type="button">+ [sigh]</button>
+            </div>
+            <div class="chips" id="chips-tts-samples">
+              <button class="chip" data-sample="[soft] 欢迎使用 LINK·OS 感官终端，实时语音接口连接测试中。" type="button">系统问候</button>
+              <button class="chip" data-sample="[whisper] 嘘……放轻松，把呼吸交给我，只管听着我的声音就好。" type="button">枕边轻语</button>
+              <button class="chip" data-sample="[breath] 别乱动呀……现在的档位才刚刚开始呢。" type="button">贴耳挑逗</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn pri" id="btn-tts-play" type="button" style="flex:1">▶ 合成并试听</button>
+              <button class="btn danger" id="btn-tts-stop" type="button">■ 停止</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>语音合成诊断日志 <small id="tts-log-cnt">0 条</small></h3>
+            <div class="log-box" id="tts-log-box">尚未发起语音合成。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 系统应用 3：应用商城与扩展插槽 ==================== -->
+    <section class="sys-view" id="view-store" hidden>
+      <div class="sys-hd">
+        <h2>🛍 LINK·OS 应用商城</h2>
+        <button class="sys-back" data-close-sys type="button">返回桌面</button>
+      </div>
+      <div class="sys-scroll">
+        <div class="card" id="store-dev-card">
+          <h3>🚧 开发中 · 即将上线 <small id="store-dev-cnt">0 款打磨中</small></h3>
+          <p class="hint">以下家族新玩具正在独立打磨中，暂未装入桌面；完善后只需在 apps.manifest.json 启用并一键同步即可上架。</p>
+          <div id="store-dev-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div class="card">
+          <h3>已装机应用 &amp; 后台进程 <small id="store-bg-cnt">0 运行中</small></h3>
+          <p class="hint">App 首次点击时按需挂载，切回桌面后保持后台运行；可在此释放不用的 App 内存。</p>
+          <div id="store-app-list" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+
+        <div class="card">
+          <h3>+ 动态安装新 LINK App（扩展插槽）</h3>
+          <p class="hint">直接导入任意 LINK 家族风格的单文件 HTML（含 &lt;style&gt; + &lt;div id="shell"&gt; + &lt;script&gt;），立即出现在桌面并自动接入统一 API 与 TTS！</p>
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label>App 名称</label>
+              <input class="inp" id="ext-name" type="text" placeholder="例如：COLLAR·LINK">
+            </div>
+            <div class="field" style="width:92px">
+              <label>图标徽字</label>
+              <input class="inp" id="ext-glyph" type="text" placeholder="CL" maxlength="4">
+            </div>
+          </div>
+          <div class="field">
+            <label>副标题</label>
+            <input class="inp" id="ext-sub" type="text" placeholder="例如：项圈牵引器">
+          </div>
+          <div class="btn-row">
+            <button class="btn pri" id="btn-ext-pick" type="button" style="flex:1">选择本地 .html 文件安装</button>
+            <input id="file-ext-html" type="file" accept=".html,.htm" hidden>
+          </div>
+          <div id="ext-custom-list" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+
+        <div class="card">
+          <h3>开发者 SDK 接入规范</h3>
+          <div class="log-box" style="max-height:180px">window.__LINK_OS__.registerApp({
+  id: 'my-link',
+  name: 'MY·LINK',
+  sub: '自定义插件',
+  accent: '#4b93c9',
+  iconSvg: '&lt;svg ...&gt;',
+  mount(hostRoot, sdk) {
+    // sdk.proxyTH(name)   -> 统一酒馆/副API通道
+    // sdk.tts.speak(txt)  -> 统一 6 平台 TTS
+    // sdk.getConfig()     -> 全局配置快照
+    return {
+      getStatus() { return { active: false, alert: false, badge: '' }; },
+      stop() {},
+      dispose() {}
+    };
+  }
+});</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 系统应用 4：多任务后台抽屉 ==================== -->
+    <section class="sys-view" id="view-recents" hidden>
+      <div class="sys-hd">
+        <h2>🗂 多任务后台</h2>
+        <button class="sys-back" data-close-sys type="button">返回桌面</button>
+      </div>
+      <div class="sys-scroll">
+        <div class="card">
+          <h3>已启动的应用实例</h3>
+          <p class="hint">点击卡片秒切回原现场；点「释放」彻底关闭该 App 及其后台定时器。</p>
+          <div id="recents-list" style="display:flex;flex-direction:column;gap:8px"></div>
+          <div class="btn-row">
+            <button class="btn danger full" id="btn-kill-all-bg" type="button">一键急停并释放所有后台 App</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部手绘水彩贴纸 Dock + Home 手势条 -->
+  <footer class="os-dock-wrap" id="os-dock-wrap">
+    <nav class="os-dock" aria-label="LINK·OS 底部导航">
+      <button class="dock-btn on" id="dock-home" type="button"><b>⌂</b>桌面</button>
+      <button class="dock-btn" id="dock-recents" type="button"><b>⧉</b>后台<span class="dock-cnt" id="dock-bg-cnt">0</span></button>
+      <button class="dock-btn" id="dock-voice" type="button"><b>🎙</b>语音</button>
+      <button class="dock-btn" id="dock-settings" type="button"><b>⚙</b>设置</button>
+      <button class="dock-btn panic" id="dock-panic" type="button"><b>■</b>急停</button>
+    </nav>
+    <div class="home-bar" id="os-home-bar" role="button" title="返回桌面 / 双击收起小手机"></div>
+  </footer>
+
+  <!-- Toast 轻提示 -->
+  <div class="os-toast" id="os-toast"></div>
+</div>

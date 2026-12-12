@@ -1,0 +1,1656 @@
+/* ============================================================
+   LINK·OS / LINK·Phone — 冰蓝水彩手绘涂鸦贴纸风 UI
+   灵感基调：暖水彩画纸白 × 冰晶天蓝 × 湖蓝大蝴蝶结 × 樱桃粉领结 × 暖炭墨手绘粗描边
+   Zero-dependency, Shadow-DOM safe, 3 Watercolor Hand-Drawn Themes
+   ============================================================ */
+
+:host, :root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --font: "PingFang SC", "Hiragino Maru Gothic ProN", "Yuanti SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Default Theme: Ice-Blue Watercolor (冰蓝水彩 · 参考图原色系) */
+  --bezel: #3a3335;
+  --bezel-outer: #c7e0fc;
+  --bezel-rim: #4b93c9;
+  --bezel-shadow: 0 22px 60px rgba(47, 74, 112, .34), 6px 8px 0 rgba(58, 51, 53, .22);
+
+  --bg: #fbfcfd;
+  --paper-tint: #f4f8fd;
+  --wall-1: radial-gradient(115% 68% at 12% 4%, rgba(184, 214, 250, .62), transparent 58%);
+  --wall-2: radial-gradient(95% 62% at 92% 16%, rgba(120, 184, 238, .36), transparent 54%);
+  --wall-3: radial-gradient(95% 58% at 50% 96%, rgba(255, 198, 214, .42), transparent 60%);
+  --wall-dot: rgba(75, 147, 201, .16);
+
+  --surface: rgba(255, 255, 255, .94);
+  --surface-2: #edf5ff;
+  --surface-solid: #ffffff;
+  --glass: #f4f9ff;
+  --glass-hi: #e3f0ff;
+
+  --ink: #3a3335;          /* 暖炭墨手绘线稿色 */
+  --ink-soft: #5c5356;
+  --dim: #737a8c;
+  --dim-2: #9ba3b5;
+
+  --line: #3a3335;         /* 标志性手绘粗描边 */
+  --line-soft: rgba(58, 51, 53, .24);
+  --stroke-w: 2.3px;
+  --hard-sh: 3px 3px 0 #3a3335;
+  --hard-sh-sm: 2px 2px 0 #3a3335;
+  --hard-sh-blue: 3px 3px 0 #4b93c9;
+
+  --ice: #b8d6fa;          /* 浅冰蓝发色 */
+  --ice-2: #7db7eb;        /* 水彩天空蓝 */
+  --ribbon: #4b93c9;       /* 湖蓝大蝴蝶结 & 衣襟 */
+  --ribbon-deep: #3272a8;
+  --acc: #f4789c;          /* 樱桃粉红领结主撞色 */
+  --acc-2: #ff9cb8;
+  --acc-soft: #ffe5ee;
+  --acc-glow: rgba(244, 120, 156, .35);
+  --blush: #f29d82;        /* 鼓嘴斜纹腮红 */
+  --blush-soft: #ffede6;
+
+  --ok: #29a87a;
+  --warn: #e59324;
+  --danger: #e44b6d;
+  --danger-soft: #ffe4eb;
+
+  --island-bg: #ffffff;
+  --island-ink: #3a3335;
+  --dock-bg: rgba(255, 255, 255, .92);
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 11px;
+}
+
+/* Theme 2: Peach Sketchbook (蜜桃水彩手账) */
+#phone[data-theme="blush"] {
+  --bezel: #453335;
+  --bezel-outer: #ffdce4;
+  --bezel-rim: #e87a98;
+  --bg: #fffaf8;
+  --paper-tint: #fff2f4;
+  --wall-1: radial-gradient(115% 68% at 12% 4%, rgba(255, 198, 212, .62), transparent 58%);
+  --wall-2: radial-gradient(95% 62% at 92% 16%, rgba(255, 218, 178, .48), transparent 56%);
+  --wall-3: radial-gradient(95% 58% at 50% 96%, rgba(196, 218, 255, .36), transparent 60%);
+  --wall-dot: rgba(232, 122, 152, .16);
+  --surface: rgba(255, 254, 252, .95);
+  --surface-2: #fff0f4;
+  --surface-solid: #fffdfc;
+  --glass: #fff5f7;
+  --glass-hi: #ffe6ec;
+  --ink: #453335;
+  --ink-soft: #6b5256;
+  --dim: #8a6c72;
+  --dim-2: #b09399;
+  --line: #453335;
+  --line-soft: rgba(69, 51, 53, .22);
+  --hard-sh: 3px 3px 0 #453335;
+  --hard-sh-sm: 2px 2px 0 #453335;
+  --hard-sh-blue: 3px 3px 0 #e87a98;
+  --ice: #ffd6e2;
+  --ice-2: #f9a5be;
+  --ribbon: #e87a98;
+  --ribbon-deep: #c75476;
+  --acc: #5b9bd5;
+  --acc-2: #8ec1ee;
+  --acc-soft: #e6f2ff;
+  --acc-glow: rgba(91, 155, 213, .32);
+  --island-bg: #fffdfc;
+  --island-ink: #453335;
+  --dock-bg: rgba(255, 252, 250, .94);
+}
+
+/* Theme 3: Starry Ink Night (夜空星墨 · 夜间护眼水彩) */
+#phone[data-theme="nightink"] {
+  --bezel: #161d2e;
+  --bezel-outer: #273754;
+  --bezel-rim: #7db7eb;
+  --bezel-shadow: 0 26px 76px rgba(6, 10, 22, .72), 6px 8px 0 rgba(10, 15, 30, .48);
+  --bg: #182133;
+  --paper-tint: #1e2a40;
+  --wall-1: radial-gradient(115% 68% at 14% 6%, rgba(125, 183, 235, .26), transparent 58%);
+  --wall-2: radial-gradient(95% 62% at 90% 18%, rgba(244, 120, 156, .22), transparent 56%);
+  --wall-3: radial-gradient(95% 58% at 50% 96%, rgba(92, 138, 212, .22), transparent 60%);
+  --wall-dot: rgba(184, 214, 250, .14);
+  --surface: rgba(31, 43, 66, .92);
+  --surface-2: #273654;
+  --surface-solid: #212e48;
+  --glass: #283857;
+  --glass-hi: #33466b;
+  --ink: #eef5ff;
+  --ink-soft: #c7d8f0;
+  --dim: #9db4d4;
+  --dim-2: #758eb3;
+  --line: #9bc5f2;
+  --line-soft: rgba(155, 197, 242, .28);
+  --hard-sh: 3px 3px 0 #0d1322;
+  --hard-sh-sm: 2px 2px 0 #0d1322;
+  --hard-sh-blue: 3px 3px 0 #0d1322;
+  --ice: #3a5480;
+  --ice-2: #7db7eb;
+  --ribbon: #6eaee6;
+  --ribbon-deep: #4b93c9;
+  --acc: #ff84a8;
+  --acc-2: #ffb0c7;
+  --acc-soft: rgba(255, 132, 168, .22);
+  --acc-glow: rgba(255, 132, 168, .38);
+  --blush: #f7a78e;
+  --blush-soft: rgba(247, 167, 142, .18);
+  --island-bg: #22304c;
+  --island-ink: #eef5ff;
+  --dock-bg: rgba(28, 39, 60, .92);
+}
+
+/* Theme 4: Pastel Rainbow Bubble (彩虹气泡 · 图2 马卡龙漫画气泡风) */
+#phone[data-theme="rainbow"] {
+  --bezel: #18181d;
+  --bezel-outer: #fff5ba;
+  --bezel-rim: #18181d;
+  --bezel-shadow: 0 22px 58px rgba(24, 24, 29, .24), 6px 8px 0 #18181d;
+  --bg: #ffffff;
+  --paper-tint: #fff8cc;
+  --wall-1: none;
+  --wall-2: none;
+  --wall-3: none;
+  --wall-dot: transparent;
+  --surface: #ffffff;
+  --surface-2: #fff6c2;
+  --surface-solid: #ffffff;
+  --glass: #f6f8ff;
+  --glass-hi: #e8f3ff;
+  --ink: #18181d;
+  --ink-soft: #2e2e36;
+  --dim: #5e606e;
+  --dim-2: #8a8d9c;
+  --line: #18181d;
+  --line-soft: rgba(24, 24, 29, .25);
+  --stroke-w: 2.3px;
+  --hard-sh: 3px 3px 0 #18181d;
+  --hard-sh-sm: 2.5px 2.5px 0 #18181d;
+  --hard-sh-blue: 3px 3px 0 #18181d;
+  --ice: #bfe1ff;
+  --ice-2: #ffe27a;
+  --ribbon: #b5dcff;
+  --ribbon-deep: #18181d;
+  --acc: #ffa3c0;
+  --acc-2: #ffb6cd;
+  --acc-soft: #ffd9e6;
+  --acc-glow: rgba(255, 163, 192, .4);
+  --blush: #dec8ff;
+  --blush-soft: #efe3ff;
+  --ok: #29a87a;
+  --warn: #e09112;
+  --danger: #e44b6d;
+  --danger-soft: #ffe0e8;
+  --island-bg: #fff6be;
+  --island-ink: #18181d;
+  --dock-bg: #ffffff;
+}
+#phone[data-theme="rainbow"]::before,
+#phone[data-theme="rainbow"]::after { display: none; }
+#phone[data-theme="rainbow"] .hero-widget { background: #fff8cc; border-radius: 26px; }
+#phone[data-theme="rainbow"] .hero-widget::before { display: none; }
+#phone[data-theme="rainbow"] .hw-emblem { background: #ffffff; box-shadow: 2.5px 2.5px 0 #18181d; }
+#phone[data-theme="rainbow"] .hw-ribbon-tag { background: #ffa9c4; color: #18181d; }
+#phone[data-theme="rainbow"] .hw-bubble {
+  background: #bfe1ff; border: 2px solid #18181d; border-radius: 999px;
+  box-shadow: 2px 2px 0 #18181d; color: #18181d;
+}
+#phone[data-theme="rainbow"] #pill-api { background: #ffe27a; }
+#phone[data-theme="rainbow"] #pill-tts { background: #dec8ff; }
+#phone[data-theme="rainbow"] #pill-wb  { background: #bfe1ff; }
+#phone[data-theme="rainbow"] .voice-mini {
+  background: #e5d2ff; border-radius: 999px; padding: 8px 12px;
+  box-shadow: 3px 3px 0 #18181d;
+}
+#phone[data-theme="rainbow"] .vm-dot { background: #fff6be; border-radius: 50%; }
+#phone[data-theme="rainbow"] .vm-act { background: #ffa3c0; color: #18181d; }
+#phone[data-theme="rainbow"] .btn.pri { background: #ffa3c0; color: #18181d; }
+#phone[data-theme="rainbow"] .sys-tab.on { background: #ffe27a; color: #18181d; }
+#phone[data-theme="rainbow"] .dock-btn.on { background: #ffe27a; color: #18181d; }
+#phone[data-theme="rainbow"] .home-bar { background: #18181d; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+1) .app-icon { background: #ffc4d6; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+2) .app-icon { background: #ffe688; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+3) .app-icon { background: #e2cfff; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+4) .app-icon { background: #c2e3ff; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+5) .app-icon { background: #c8f5de; }
+#phone[data-theme="rainbow"] .app-grid .app-tile:nth-child(6n+6) .app-icon { background: #ffdcc2; border-style: dashed; }
+#phone[data-theme="rainbow"] .sys-view { background: #ffffff; background-image: none; }
+#phone[data-theme="rainbow"] .sys-hd { background: #fff8cc; }
+#phone[data-theme="rainbow"] .sys-tabs { background: #ffffff; }
+#phone[data-theme="rainbow"] .card { border-radius: 20px; }
+#phone[data-theme="rainbow"] .stab-pane .card:nth-child(odd),
+#phone[data-theme="rainbow"] .vtab-pane .card:nth-child(odd) { background: #fffef5; }
+#phone[data-theme="rainbow"] .stab-pane .card:nth-child(even),
+#phone[data-theme="rainbow"] .vtab-pane .card:nth-child(even) { background: #f5f9ff; }
+#phone[data-theme="rainbow"] .list-item:nth-child(4n+1) { background: #fff6be; border-radius: 18px; }
+#phone[data-theme="rainbow"] .list-item:nth-child(4n+2) { background: #ffd2e1; border-radius: 18px; }
+#phone[data-theme="rainbow"] .list-item:nth-child(4n+3) { background: #e5d2ff; border-radius: 18px; }
+#phone[data-theme="rainbow"] .list-item:nth-child(4n+4) { background: #c7e5ff; border-radius: 18px; }
+#phone[data-theme="rainbow"] .dev-item { background: #fffef2; border: 2px dashed #18181d; border-radius: 18px; }
+#phone[data-theme="rainbow"] .dev-tag { background: #ffe27a; color: #18181d; border-color: #18181d; }
+
+/* Wallpaper watercolor wash variants */
+#phone[data-wall="cloud"] {
+  --wall-1: radial-gradient(125% 75% at 10% 8%, rgba(173, 216, 255, .68), transparent 58%);
+  --wall-2: radial-gradient(95% 65% at 88% 22%, rgba(214, 232, 255, .58), transparent 56%);
+  --wall-3: radial-gradient(90% 60% at 48% 95%, rgba(190, 236, 230, .42), transparent 60%);
+}
+#phone[data-wall="sakura"] {
+  --wall-1: radial-gradient(120% 72% at 14% 6%, rgba(255, 196, 216, .62), transparent 58%);
+  --wall-2: radial-gradient(100% 65% at 88% 18%, rgba(184, 214, 250, .54), transparent 56%);
+  --wall-3: radial-gradient(95% 60% at 50% 95%, rgba(255, 224, 196, .46), transparent 60%);
+}
+#phone[data-wall="grid"] {
+  --wall-1: radial-gradient(100% 65% at 50% 0%, rgba(184, 214, 250, .34), transparent 62%);
+  --wall-2: none;
+  --wall-3: none;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; padding: 0; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+[hidden] { display: none !important; }
+
+/* Standalone browser body wrapper — 温柔水彩桌面垫 */
+html.linkos-standalone, body.linkos-standalone {
+  height: 100%; margin: 0; overflow: hidden;
+  font-family: var(--font);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(184, 214, 250, .65) 0%, transparent 48%),
+    radial-gradient(circle at 82% 84%, rgba(255, 200, 218, .55) 0%, transparent 46%),
+    linear-gradient(160deg, #eef5fc 0%, #f9f6f8 55%, #eaf3fb 100%);
+  display: grid; place-items: center;
+}
+
+/* ==================== Phone Hardware Shell (水彩手账贴纸机) ==================== */
+#phone {
+  position: relative;
+  width: 396px;
+  height: min(832px, 94vh);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: var(--wall-1), var(--wall-2), var(--wall-3);
+  border-radius: 36px;
+  border: 4.5px solid var(--bezel);
+  box-shadow: var(--bezel-shadow), inset 0 0 0 3px var(--bezel-outer);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+/* 手账水彩点阵纸纹 */
+#phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--wall-dot) 1.35px, transparent 1.35px);
+  background-size: 16px 16px;
+  opacity: .9;
+}
+/* 顶部右侧一抹水彩湖蓝蝴蝶结光晕装饰 */
+#phone::after {
+  content: "";
+  position: absolute;
+  top: -36px; right: -28px;
+  width: 132px; height: 132px;
+  border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  background: radial-gradient(circle, rgba(75, 147, 201, .20) 0%, rgba(184, 214, 250, .06) 62%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 方案 C：切回「各 App 原生皮肤」时，状态栏与顶栏自动沉浸式吸色 */
+#phone.native-bar .os-statusbar {
+  background: var(--nb-bg, var(--bg));
+  color: var(--nb-ink, var(--ink));
+}
+#phone.native-bar .sb-net,
+#phone.native-bar .sb-btn {
+  background: var(--nb-pill, var(--surface));
+  color: var(--nb-ink, var(--ink));
+  border-color: var(--nb-line, var(--line));
+  box-shadow: none;
+}
+#phone.native-bar .app-navstrip {
+  background: var(--nb-nav, var(--surface-2));
+  color: var(--nb-ink, var(--ink));
+  border-bottom-color: var(--nb-line, var(--line));
+}
+#phone.native-bar .an-pill {
+  background: var(--nb-pill, var(--surface-solid));
+  color: var(--nb-ink, var(--ink));
+  border-color: var(--nb-line, var(--line));
+  box-shadow: none;
+}
+#phone.native-bar .an-title { color: var(--nb-ink, var(--ink)); opacity: .82; }
+
+/* Fullscreen fit mode (mobile or toggled) */
+#phone.fit {
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ==================== Status Bar & Doodle Dynamic Island ==================== */
+.os-statusbar {
+  position: relative;
+  z-index: 40;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: calc(var(--safe-t) + 10px) 14px 6px;
+  min-height: 46px;
+  cursor: grab;
+  touch-action: none;
+}
+.os-statusbar:active { cursor: grabbing; }
+.sb-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  min-width: 0;
+}
+.sb-time { font-variant-numeric: tabular-nums; }
+.sb-net {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1.8px solid var(--line);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sb-net i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--dim-2); display: inline-block;
+}
+.sb-net.st i { background: var(--ok); }
+.sb-net.sub i { background: var(--acc); }
+
+.sb-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.sb-btn {
+  flex: none;
+  width: 27px; height: 27px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 900; line-height: 1;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 var(--line);
+  color: var(--ink);
+  transition: transform .12s, box-shadow .12s, background .15s;
+}
+.sb-btn:hover { background: var(--ice); }
+.sb-btn:active { transform: translate(1.5px, 1.5px); box-shadow: 0 0 0 var(--line); }
+.sb-btn.close { background: var(--acc-soft); color: var(--danger); }
+
+/* 水彩涂鸦风灵动岛（手绘胶囊贴纸） */
+.island {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 112px;
+  max-width: 196px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--island-bg);
+  color: var(--island-ink);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh-sm);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  transition: all .2s cubic-bezier(.22, 1, .36, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.island:active { transform: translate(1.5px, 1.5px); box-shadow: 0 0 0 var(--line); }
+.island-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--ribbon);
+  border: 1.5px solid var(--line);
+}
+.island.active {
+  min-width: 148px;
+  background: var(--ice);
+}
+.island.active .island-dot {
+  background: var(--acc);
+  animation: osBounce 1.3s infinite ease-in-out;
+}
+.island.warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.island.warn .island-dot {
+  background: var(--danger);
+  animation: osBounce .75s infinite ease-in-out;
+}
+.island-txt {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@keyframes osBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.32); }
+}
+
+/* Dynamic Island Popover (手账便利贴浮层) */
+.island-pop {
+  position: absolute;
+  top: calc(var(--safe-t) + 48px);
+  left: 14px; right: 14px;
+  z-index: 65;
+  background: var(--surface-solid);
+  border: var(--stroke-w) solid var(--line);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 4px 5px 0 var(--line), 0 14px 32px rgba(47, 74, 112, .22);
+  animation: popIn .18s ease-out;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ip-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px; font-size: 12.5px; font-weight: 900;
+}
+.ip-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.ip-list > * { flex: none; }
+.ip-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 13px;
+  background: var(--glass); border: 1.8px solid var(--line);
+}
+.ip-item .ip-meta { flex: 1; min-width: 0; }
+.ip-item .ip-meta b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-item .ip-meta span { display: block; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-empty { font-size: 12px; color: var(--dim); text-align: center; padding: 10px 4px; }
+
+/* ==================== Main OS Viewport ==================== */
+.os-body {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Home Screen */
+.os-home {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  scrollbar-width: none;
+}
+.os-home > * { flex: none; }
+.os-home::-webkit-scrollbar { display: none; }
+
+/* Hero Status Widget — 冰蓝鼓嘴水彩看板娘名片 */
+.hero-widget {
+  position: relative;
+  padding: 13px 13px 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+/* 卡片右上角淡冰蓝水彩斜块 */
+.hero-widget::before {
+  content: "";
+  position: absolute;
+  top: -16px; right: -16px;
+  width: 96px; height: 64px;
+  background: linear-gradient(135deg, var(--ice) 0%, rgba(184, 214, 250, 0) 78%);
+  border-radius: 50%;
+  opacity: .75;
+  pointer-events: none;
+}
+.hw-top {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.hw-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.hw-emblem {
+  position: relative;
+  width: 54px; height: 54px; border-radius: 18px; flex: none;
+  display: grid; place-items: center;
+  background: var(--paper-tint);
+  border: 2.2px solid var(--line);
+  box-shadow: 2.5px 2.5px 0 var(--ribbon);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.hw-emblem:active { transform: scale(.93) rotate(-3deg); }
+.hw-emblem svg { width: 52px; height: 52px; display: block; }
+.hw-titles { min-width: 0; flex: 1; }
+.hw-title-row {
+  display: flex; align-items: center; gap: 5px;
+}
+.hw-titles b {
+  display: block; font-size: 14.5px; font-weight: 900; letter-spacing: .04em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-ribbon-tag {
+  font-size: 9.5px; font-weight: 900;
+  padding: 1.5px 6px; border-radius: 99px;
+  background: var(--acc-soft);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  flex: none;
+  white-space: nowrap;
+}
+.hw-titles span {
+  display: block; font-size: 11px; color: var(--dim); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hw-bubble {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 11px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1.8px dashed var(--ribbon);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.hw-bubble span { display: block; width: 100%; overflow-wrap: anywhere; }
+.hw-pills {
+  position: relative;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.hw-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800;
+  background: var(--surface-solid);
+  border: 1.8px solid var(--line);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+  color: var(--ink);
+  transition: transform .12s, background .15s;
+}
+.hw-pill:hover { background: var(--ice); }
+.hw-pill:active { transform: translate(1px, 1px); box-shadow: none; }
+.hw-pill em {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ribbon); border: 1.2px solid var(--line); font-style: normal;
+}
+.hw-pill.pink em { background: var(--acc); }
+.hw-pill.ok em { background: var(--ok); }
+
+/* Section Label (手账胶带小标题) */
+.sec-lbl {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; font-weight: 900; letter-spacing: .06em;
+  color: var(--ink-soft);
+  padding: 0 4px;
+}
+.sec-lbl .sec-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.sec-lbl .sec-tag::before {
+  content: "";
+  width: 10px; height: 10px; border-radius: 4px;
+  background: var(--ice-2);
+  border: 1.8px solid var(--line);
+  transform: rotate(12deg);
+}
+
+/* App Grid (手绘水彩厚贴纸图标) */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px 10px;
+}
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  border-radius: 18px;
+  transition: transform .14s cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+}
+.app-tile:active { transform: scale(.93); }
+.app-icon {
+  position: relative;
+  width: 64px; height: 64px;
+  border-radius: 20px;
+  display: grid; place-items: center;
+  background: var(--surface-solid);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh);
+  overflow: visible;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.app-tile:hover .app-icon {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 5px 0 var(--line);
+}
+.app-tile:active .app-icon {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--line);
+}
+.app-icon svg, .app-icon img {
+  width: 46px; height: 46px; display: block; object-fit: contain;
+}
+.app-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ok);
+  border: 2px solid var(--line);
+  font-size: 9.5px; font-weight: 900; color: #ffffff;
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 1.5px 1.5px 0 var(--line);
+}
+.app-tile.mounted .app-badge { display: inline-flex; background: var(--ribbon); color: #fff; }
+.app-tile.running .app-badge { display: inline-flex; background: var(--acc); color: #fff; animation: osBounce 1.5s infinite; }
+.app-tile.running .app-icon { background: var(--ice); box-shadow: 3px 3px 0 var(--ribbon-deep); }
+.app-tile.alert .app-badge { display: inline-flex; background: var(--danger); color: #fff; animation: osBounce .85s infinite; }
+.app-tile.alert .app-icon { background: var(--danger-soft); box-shadow: 3px 3px 0 var(--danger); }
+.app-tile.slot-empty .app-icon {
+  background: var(--paper-tint);
+  border-style: dashed;
+  border-color: var(--ribbon);
+  box-shadow: 2px 2px 0 rgba(75, 147, 201, .35);
+}
+.app-tile.slot-empty:hover .app-icon {
+  background: var(--ice);
+  border-style: solid;
+  border-color: var(--line);
+  box-shadow: var(--hard-sh-sm);
+}
+
+.app-name {
+  font-size: 12px; font-weight: 900; color: var(--ink);
+  text-align: center; line-height: 1.2;
+  max-width: 98px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.app-sub {
+  font-size: 10px; font-weight: 700; color: var(--dim);
+  text-align: center; line-height: 1.1; margin-top: -3px;
+  max-width: 98px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Quick Voice Mini Bar on Home (粉蓝手账语音条) */
+.voice-mini {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 11px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh-sm);
+}
+.vm-dot {
+  width: 34px; height: 34px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; font-size: 15px;
+  background: var(--acc-soft); color: var(--ink);
+  border: 1.8px solid var(--line);
+}
+.vm-info { flex: 1; min-width: 0; }
+.vm-info b { display: block; font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vm-info span { display: block; font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vm-act {
+  padding: 5px 11px; border-radius: 99px;
+  font-size: 11px; font-weight: 900;
+  background: var(--acc); color: #fff;
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 var(--line);
+  flex: none;
+  white-space: nowrap;
+  transition: transform .12s, box-shadow .12s;
+}
+.vm-act:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
+.vm-act.stop { background: var(--danger); }
+
+/* ==================== Embedded App Stage & System Pages ==================== */
+.os-appstage {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: appOpen .18s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes appOpen {
+  from { opacity: .45; transform: scale(.965); }
+  to { opacity: 1; transform: scale(1); }
+}
+.app-navstrip {
+  flex: none;
+  height: 38px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line);
+  font-size: 11px;
+  font-weight: 800;
+}
+.app-navstrip .an-left {
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
+}
+.app-navstrip .an-right {
+  display: flex; align-items: center; gap: 5px; flex: none;
+}
+.an-pill {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 26px; padding: 0 9px; border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1.8px solid var(--line);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+  font-size: 11px; font-weight: 800; line-height: 1; color: var(--ink);
+  white-space: nowrap;
+}
+.an-pill.an-ico {
+  width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  font-size: 11.5px;
+}
+.an-pill:active { transform: translate(1px, 1px); box-shadow: none; }
+.an-pill.danger { background: var(--danger-soft); color: var(--danger); }
+.an-title {
+  flex: 1; min-width: 0;
+  color: var(--ink-soft); font-weight: 900;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.app-mount {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.app-host-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* System App Full Views (水彩手账设置页) */
+.sys-view {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background-color: var(--bg);
+  background-image: var(--wall-1), var(--wall-2), var(--wall-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: appOpen .16s ease-out;
+}
+.sys-hd {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 9px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
+}
+.sys-hd h2 {
+  margin: 0; font-size: 15px; font-weight: 900; letter-spacing: .03em;
+  display: flex; align-items: center; gap: 7px;
+}
+.sys-back {
+  flex: none;
+  white-space: nowrap;
+  padding: 5px 11px; border-radius: 99px;
+  font-size: 12px; font-weight: 900;
+  background: var(--ice);
+  border: 2px solid var(--line);
+  box-shadow: 2px 2px 0 var(--line);
+  color: var(--ink);
+}
+.sys-back:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
+.sys-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sys-tabs::-webkit-scrollbar { display: none; }
+.sys-tab {
+  flex: none;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 11.5px; font-weight: 900;
+  background: var(--surface-solid);
+  border: 2px solid var(--line);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+  color: var(--ink-soft);
+  transition: all .14s;
+}
+.sys-tab.on {
+  background: var(--acc);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--line);
+}
+.sys-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 13px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: text;
+}
+.sys-scroll > * { flex: none; }
+.stab-pane, .vtab-pane { display: flex; flex-direction: column; gap: 12px; }
+.stab-pane > *, .vtab-pane > * { flex: none; }
+
+/* Settings Cards & Form Controls (手绘水彩卡片) */
+.card {
+  background: var(--surface);
+  border: var(--stroke-w) solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--hard-sh);
+}
+.card h3 {
+  margin: 0; font-size: 13px; font-weight: 900;
+  color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dashed var(--line-soft);
+}
+.card h3 small {
+  font-weight: 800; font-size: 10.5px; color: var(--ribbon-deep);
+  background: var(--surface-2); padding: 2px 7px; border-radius: 99px;
+  border: 1.4px solid var(--line-soft);
+}
+.hint { font-size: 11.5px; line-height: 1.52; color: var(--dim); margin: 0; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.row-lbl { flex: 1; min-width: 0; }
+.row-lbl b { display: block; font-size: 12.5px; font-weight: 800; }
+.row-lbl span { display: block; font-size: 10.5px; color: var(--dim); line-height: 1.38; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+  font-size: 11.5px; font-weight: 800; color: var(--ink-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.inp, .sel, .txta {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--surface-solid);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+}
+.inp:focus, .sel:focus, .txta:focus {
+  border-color: var(--ribbon-deep);
+  box-shadow: 0 0 0 3px rgba(125, 183, 235, .36);
+}
+.sel option { background: var(--surface-solid); color: var(--ink); }
+.txta { min-height: 68px; resize: vertical; line-height: 1.45; font-family: var(--mono); font-size: 11.5px; }
+.inp-row { display: flex; gap: 6px; align-items: center; }
+.inp-row .inp, .inp-row .sel { flex: 1; min-width: 0; }
+
+/* Toggle Switch (软萌漫画描边开关) */
+.sw {
+  width: 44px; height: 25px; flex: none;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  position: relative;
+  transition: background .18s;
+  cursor: pointer;
+}
+.sw::after {
+  content: "";
+  position: absolute; top: 2px; left: 2px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--surface-solid);
+  border: 1.8px solid var(--line);
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.sw.on { background: var(--acc); }
+.sw.on::after { transform: translateX(19px); background: #fff; }
+
+/* Chips & Buttons (厚卡纸漫画按压按钮) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 10px; border-radius: 99px;
+  font-size: 11px; font-weight: 800;
+  background: var(--surface-solid);
+  border: 1.8px solid var(--line);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+  color: var(--ink-soft);
+  transition: transform .12s, background .14s;
+}
+.chip:hover { background: var(--glass-hi); }
+.chip:active { transform: translate(1px, 1px); box-shadow: none; }
+.chip.on {
+  background: var(--ice);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 2px 2px 0 var(--ribbon-deep);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 8px 13px; border-radius: 12px;
+  font-size: 12px; font-weight: 900;
+  background: var(--surface-solid);
+  border: 2px solid var(--line);
+  box-shadow: var(--hard-sh-sm);
+  color: var(--ink);
+  transition: transform .12s, box-shadow .12s, background .14s;
+}
+.btn:active { transform: translate(1.5px, 1.5px); box-shadow: 0 0 0 var(--line); }
+.btn.pri {
+  background: linear-gradient(135deg, var(--acc), var(--acc-2));
+  color: #fff;
+}
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.danger { background: var(--danger-soft); color: var(--danger); }
+.btn.sm { padding: 5px 9px; font-size: 11px; border-radius: 9px; }
+.btn.full { width: 100%; }
+
+/* Range Slider */
+.rng { width: 100%; accent-color: var(--acc); cursor: pointer; }
+
+/* Log Box */
+.log-box {
+  background: var(--paper-tint);
+  border: 1.8px solid var(--line);
+  border-radius: 11px;
+  padding: 8px 9px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.log-line { margin-bottom: 2px; word-break: break-all; }
+.log-line.ok { color: var(--ok); font-weight: 700; }
+.log-line.err { color: var(--danger); font-weight: 700; }
+.log-line.hi { color: var(--ribbon-deep); font-weight: 700; }
+
+/* Voice Book & Extension Items */
+.list-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 12px;
+  background: var(--glass); border: 1.8px solid var(--line);
+}
+.list-item .li-main { flex: 1; min-width: 0; }
+.list-item .li-main b { display: block; font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-item .li-main span { display: block; font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Store "In Development" Showcase Cards */
+.dev-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 14px;
+  background: var(--paper-tint);
+  border: 2px dashed var(--ribbon);
+}
+.dev-ico {
+  width: 42px; height: 42px; border-radius: 13px; flex: none;
+  display: grid; place-items: center;
+  background: var(--surface-solid);
+  border: 1.8px dashed var(--line);
+  opacity: .88;
+}
+.dev-ico svg { width: 34px; height: 34px; display: block; }
+.dev-body { flex: 1; min-width: 0; }
+.dev-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.dev-top b {
+  font-size: 12.5px; font-weight: 900; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dev-tag {
+  flex: none; white-space: nowrap;
+  font-size: 9.5px; font-weight: 900; line-height: 1;
+  padding: 2.5px 6.5px; border-radius: 999px;
+  background: #fff1cc; color: #8c5200;
+  border: 1.5px solid var(--line);
+}
+.dev-sub {
+  display: block; margin-top: 2px;
+  font-size: 10.5px; color: var(--dim); line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dev-pill {
+  flex: none; white-space: nowrap;
+  padding: 5px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 900; line-height: 1;
+  background: var(--surface-2); color: var(--ink-soft);
+  border: 1.8px dashed var(--line);
+}
+.dev-pill:active { transform: scale(.94); }
+
+/* ==================== Bottom Dock & Home Indicator (水彩贴纸底栏) ==================== */
+.os-dock-wrap {
+  position: relative;
+  z-index: 35;
+  flex: none;
+  padding: 6px 14px calc(var(--safe-b) + 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.os-dock {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 6px 7px;
+  border-radius: 22px;
+  background: var(--dock-bg);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh);
+}
+.dock-btn {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5px; padding: 5px 2px; border-radius: 14px;
+  font-size: 10px; font-weight: 800; color: var(--ink-soft);
+  border: 1.8px solid transparent;
+  transition: background .14s, color .14s, transform .12s, border-color .14s;
+}
+.dock-btn b { font-size: 16px; line-height: 1.1; font-weight: 800; }
+.dock-btn:active { transform: scale(.9); }
+.dock-btn.on {
+  background: var(--ice);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--line);
+}
+.dock-btn.panic { color: var(--danger); }
+.dock-btn.panic:hover { background: var(--danger-soft); border-color: var(--line); }
+.dock-cnt {
+  position: absolute; top: 0; right: 8px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 99px; background: var(--acc); color: #fff;
+  border: 1.6px solid var(--line);
+  font-size: 9px; font-weight: 900; display: none;
+  align-items: center; justify-content: center;
+}
+.dock-cnt.show { display: inline-flex; }
+
+.home-bar {
+  width: 112px; height: 5px; border-radius: 99px;
+  background: var(--ice-2);
+  border: 1.6px solid var(--line);
+  cursor: pointer;
+  transition: width .15s, background .15s;
+}
+.home-bar:hover { width: 130px; background: var(--acc); }
+
+/* Toast (手绘水彩气泡提示) */
+.os-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 90px);
+  transform: translateX(-50%) translateY(10px);
+  z-index: 90;
+  max-width: 88%;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--ink);
+  border: 2.2px solid var(--line);
+  box-shadow: var(--hard-sh);
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s, transform .2s;
+}
+.os-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 859px) {
+  #phone:not(.floating-force) {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+/* Master 05 · 松石丝缎（浅蒂芙尼蓝 #0ABAB5）/ 午夜丝绒 */
+body.linkos-standalone:has(> #phone[data-theme="tiffany"]) {
+  background: radial-gradient(ellipse at 38% 15%, #f7fffe, #dcf8f6 60%, #bceeea);
+}
+body.linkos-standalone:has(> #phone[data-theme="tiffany-dark"]) {
+  background: radial-gradient(ellipse at 65% 15%, #12395a, #071a33 65%, #040f20);
+}
+#phone[data-theme="tiffany"] {
+  color-scheme: light;
+  --bg: #D4F6F4;
+  --satin-wall: var(--tiffany-wall-light, none);
+  --bezel: #0D6E72;
+  --bezel-outer: #BCEFEB;
+  --bezel-shadow: 0 22px 60px rgba(10,126,126,.22);
+  --surface: rgba(255,255,255,.95);
+  --surface-solid: #fff;
+  --surface-2: #E9FAF9;
+  --ink: #0B3B44;
+  --ink-soft: #155863;
+  --dim: #3F7D83;
+  --dim-2: #61999E;
+  --line: #94E2DE;
+  --line-2: #3CCEC7;
+  --line-soft: rgba(10,186,181,.22);
+  --pearl: rgba(255,255,255,.9);
+  --acc: #0ABAB5;
+  --ribbon-deep: #088E8A;
+  --primary: linear-gradient(125deg, #089E9A, #0ABAB5 58%, #2DD4CC);
+  --primary-ink: #FFFFFF;
+  --ok: #0E8F7E;
+  --danger: #C7385B;
+  --hard-sh: 0 8px 20px rgba(10,128,128,.12), inset 0 0 0 1px var(--pearl);
+  --hard-sh-sm: 0 3px 9px rgba(10,128,128,.11), inset 0 1px var(--pearl);
+  --hero-veil: linear-gradient(96deg, rgba(255,255,255,.95) 0%, rgba(242,253,252,.85) 50%, rgba(232,251,250,.18) 76%, transparent 100%);
+}
+#phone[data-theme="tiffany-dark"] {
+  color-scheme: dark;
+  --bg: #071A33;
+  --satin-wall: var(--tiffany-wall-dark, none);
+  --bezel: #0B2340;
+  --bezel-outer: #266c73;
+  --bezel-shadow: 0 22px 68px rgba(2,12,24,.66);
+  --surface: rgba(14,45,82,.88);
+  --surface-solid: #0E2D52;
+  --surface-2: #133963;
+  --ink: #F2FAFA;
+  --ink-soft: #d3e9ea;
+  --dim: #92BCC4;
+  --dim-2: #8cb3be;
+  --line: rgba(10,186,181,.38);
+  --line-2: #3AD8D0;
+  --line-soft: rgba(10,186,181,.24);
+  --pearl: rgba(212,248,246,.14);
+  --acc: #0ABAB5;
+  --ribbon-deep: #7CECE6;
+  --primary: linear-gradient(125deg, #0ABAB5, #4CE2DA);
+  --primary-ink: #04232A;
+  --ok: #7be1bf;
+  --danger: #ffabc3;
+  --danger-soft: #52253e;
+  --hard-sh: 0 10px 24px rgba(2,12,24,.44), inset 0 0 0 1px var(--pearl);
+  --hard-sh-sm: 0 3px 9px rgba(2,12,24,.26), inset 0 1px var(--pearl);
+  --hero-veil: linear-gradient(96deg, rgba(8,28,54,.95) 0%, rgba(12,39,72,.86) 52%, rgba(10,33,62,.28) 78%, rgba(7,26,51,.14) 100%);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) {
+  --stroke-w: 1.4px;
+  --glass: var(--surface);
+  --paper-tint: var(--surface-2);
+  --glass-hi: var(--surface-2);
+  --ice: var(--surface-2);
+  --ice-2: var(--acc);
+  --acc-2: #0ABAB5;
+  --acc-soft: var(--surface-2);
+  --ribbon: var(--line-2);
+  --island-ink: #FFFFFF;
+  --dock-bg: var(--surface);
+  --satin-spring: cubic-bezier(.34,1.56,.64,1);
+  --satin-ease: cubic-bezier(.22,1,.36,1);
+  background: var(--bg) var(--satin-wall) center / cover no-repeat;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]):not(.fit) {
+  box-shadow: 0 0 0 3px var(--bezel-outer), var(--bezel-shadow), inset 0 0 0 1px var(--pearl);
+}
+@media (max-width: 859px) {
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]):not(.floating-force) { box-shadow: none; }
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"])::before {
+  inset: 5px;
+  border: 1px solid var(--pearl);
+  border-radius: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--line-soft);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"])::after, #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) #wall-options { display: none; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sys-view {
+  background: transparent;
+  background-image: none;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]).has-sys-view :is(.os-home,.os-appstage) {
+  opacity: 0;
+  pointer-events: none;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sys-hd {
+  margin: 4px 13px 0;
+  border-radius: var(--r-md);
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh-sm);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sys-tabs {
+  margin: 7px 13px 0;
+  border-radius: 14px;
+  border: var(--stroke-w) solid var(--line);
+  box-shadow: var(--hard-sh-sm);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.app-navstrip,.card h3) { border-bottom: var(--stroke-w) solid var(--line); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sb-btn,.sb-net,.hw-pill,.sys-tab,.app-badge,.an-pill,.chip,.sys-back,.vm-act,.btn,.dock-btn.on) {
+  border-width: var(--stroke-w);
+  box-shadow: var(--hard-sh-sm);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.inp,.sel,.txta,.sw,.list-item,.dev-item,.dev-ico,.dev-pill,.ip-item,.log-box,.hw-ribbon-tag,.vm-dot,.dock-cnt,.os-toast,.home-bar),
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sw::after {
+  border-style: solid;
+  border-width: var(--stroke-w);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.island-pop,.voice-mini) { box-shadow: var(--hard-sh); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.card:nth-child(even),.dev-tag) { background: var(--surface-2); color: var(--ink); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn.pri,.btn.ok,.chip.on,.sys-tab.on,.dock-btn.on,.vm-act,.dock-cnt,.app-tile.mounted .app-badge) {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--line-2);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.vm-act.stop,.app-tile.alert .app-badge) { background: #ad284a; color: white; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sw.on { background: var(--primary); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .sec-tag::before {
+  border: 1px solid var(--pearl);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--primary);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .home-bar { background: var(--primary); transition: transform .28s var(--satin-spring); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .home-bar:hover { width: 112px; transform: scaleX(1.14); }
+
+/* Keep the veil and artwork on one overscanned layer. The text stays above the sheen. */
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hero-widget {
+  --hx: 0; --hy: 0; --rx: 0deg; --ry: 0deg;
+  isolation: isolate;
+  border-color: var(--line-2);
+  transform: perspective(920px) rotateX(var(--rx)) rotateY(var(--ry));
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hero-widget::before {
+  inset: -5px; width: auto; height: auto;
+  border-radius: 0; opacity: 1; z-index: -2;
+  background-image: var(--hero-veil), var(--tiffany-hero-banner, none);
+  background-position: right center;
+  background-size: cover;
+  transform: translate3d(calc(var(--hx) * -4px),calc(var(--hy) * -3px),0);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hero-widget::after {
+  content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 37%, rgba(255,255,255,.18) 49%, rgba(203,255,254,.08) 52%, transparent 65%);
+  transform: translate3d(calc(var(--hx) * 34% + var(--scroll-sheen,0) * 25%),calc(var(--hy) * 18%),0);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-titles { flex: 0 1 158px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-title-row { flex-wrap: wrap; gap: 3px 6px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-titles .hw-ribbon-tag {
+  font-size: 10px; color: var(--ink); background: var(--surface-2); margin: 0;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-bubble {
+  width: fit-content; max-width: 69%; padding: 2px 0;
+  border: none; background: transparent; color: var(--ink);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-pills { max-width: 72%; gap: 5px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-pill { font-size: 10.5px; padding: 4px 7px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-emblem {
+  border: 1.4px solid var(--line-2); padding: 2px; border-radius: 16px;
+  background: linear-gradient(135deg,#fff,#5EE1DA 55%,#ebfbfa);
+  box-shadow: var(--hard-sh-sm);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .tiffany-emblem-img {
+  display: block; width: 48px; height: 48px; object-fit: cover; border-radius: 13px;
+  pointer-events: none;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-emblem::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.82), transparent 45%, rgba(10,186,181,.45));
+  opacity: .16; transition: opacity .45s var(--satin-ease);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .hw-emblem.tiffany-gloss::after { opacity: .9; }
+
+/* Dynamic Island */
+#phone[data-theme="tiffany"] .island {
+  background: linear-gradient(145deg,#0E6F73,#095257 75%);
+  border-color: #6CEAE2; transition: transform .4s var(--satin-spring);
+  min-width: 112px;
+}
+#phone[data-theme="tiffany-dark"] .island {
+  background: linear-gradient(145deg,#12335A,#0B2340 70%);
+  border-color: var(--acc); transition: transform .4s var(--satin-spring);
+  min-width: 112px;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .island.active { transform: scale(1.045); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .island.warn { color: #ffcfdb; border-color: #ffabc3; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .island:active { transform: scale(.95); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.island-dot,.sb-net.st i,.sb-net.sub i,.hw-pill.ok em,.app-tile.running .app-badge) {
+  background: radial-gradient(circle at 30% 22%,white 5%,#b8fffd 16%,#0ABAB5 38%,#078487 64%,#064451 82%,#76f7f0);
+  border: 1px solid rgba(210,255,252,.82);
+  box-shadow: 0 0 7px rgba(10,186,181,.65);
+  animation: tiffanyBreath 3.2s ease-in-out infinite;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .island-dot { width: 10px; height: 10px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .island.warn .island-dot { background: radial-gradient(circle at 30% 22%,white,#ff819e 32%,#ad284a 75%); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile.running .app-badge { color: transparent; }
+@keyframes tiffanyBreath {
+  0%,100% { opacity: .78; transform: scale(.94); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* Gift-box tiles and controls */
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile .app-icon {
+  background: linear-gradient(145deg,var(--surface-solid),var(--surface-2));
+  border: var(--stroke-w) solid var(--line-2);
+  box-shadow: inset 0 0 0 2px var(--pearl), inset 0 0 0 3px var(--line-soft), var(--hard-sh);
+  transition: transform .45s var(--satin-spring);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile.running .app-icon { border-color: var(--acc-2); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile.alert .app-icon { border-color: var(--danger); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon svg [stroke="#3a3335"] { stroke: #0E4D57; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon svg > rect:first-child { fill: #E7FAF9; stroke: #48D2CB; stroke-width: 1.4; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon svg :is([fill="#b8d6fa"],[fill="#f4789c"]) { fill: #0ABAB5; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon svg [stroke="#4b93c9"] { stroke: #099692; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon::after,
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn,.chip,.sys-tab,.hw-pill,.dock-btn,.vm-act)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; overflow: hidden;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.57) 50%, transparent 60%);
+  transform: translate3d(-115%,0,0);
+  opacity: 0;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn,.chip,.sys-tab,.hw-pill,.dock-btn,.vm-act) {
+  position: relative; overflow: hidden; transition: transform .38s var(--satin-spring);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sb-btn,.sys-back,.an-pill,.sw,.inp,.sel,.txta,.app-tile) { transition: transform .36s var(--satin-spring); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn,.chip,.sys-tab,.hw-pill,.dock-btn,.vm-act,.sb-btn,.sys-back,.an-pill):active {
+  transform: scale(.945); transition-duration: .12s;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-icon { overflow: hidden; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-badge { top: 1px; right: 1px; z-index: 1; }
+@media (hover: hover) {
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile:hover .app-icon { transform: translateY(-4px) scale(1.035); }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile:hover .app-icon::after,
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn,.chip,.sys-tab,.hw-pill,.dock-btn,.vm-act):hover::after { animation: tiffanyGlint .68s var(--satin-ease); }
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile:active .app-icon { transform: scale(.96); }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .app-tile:active .app-icon::after,
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.btn,.chip,.sys-tab,.hw-pill,.dock-btn,.vm-act):active::after { animation: tiffanyGlint .5s var(--satin-ease); }
+@keyframes tiffanyGlint {
+  0% { transform: translate3d(-85%,0,0); opacity: 0; }
+  35% { opacity: .85; }
+  100% { transform: translate3d(85%,0,0); opacity: 0; }
+}
+/* The home stays mounted below the tray. Keep its app slot painted through
+   the exit transition on engines supporting discrete display transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .os-home {
+    transition: transform .4s var(--satin-ease), opacity .24s ease;
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .os-home[inert] {
+    transform: scale(.955); opacity: 0; pointer-events: none;
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]).has-sys-view .os-appstage:not([hidden]) {
+    transform: scale(.965);
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sys-view,.os-appstage) {
+    animation: tiffanyTray .4s var(--satin-ease);
+  }
+  @supports (transition-behavior: allow-discrete) {
+    #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sys-view,.os-appstage) {
+      animation: none;
+      transition: transform .42s var(--satin-ease), opacity .3s ease;
+    }
+    #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sys-view,.os-appstage)[hidden] {
+      pointer-events: none; opacity: 0; transform: translate3d(0,12%,0) scale(.983);
+      transition: transform .28s ease-in, opacity .25s ease, display .28s allow-discrete;
+    }
+    #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .os-appstage[hidden] .app-host-slot {
+      transition: display .28s allow-discrete;
+    }
+    @starting-style {
+      #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.sys-view,.os-appstage):not([hidden]) {
+        opacity: 0; transform: translate3d(0,12%,0) scale(.983);
+      }
+    }
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .tiffany-ripple::before {
+    content: ""; position: absolute; left: var(--tap-x); top: var(--tap-y);
+    width: 200%; height: 200%; pointer-events: none; z-index: 2;
+    background: radial-gradient(ellipse closest-side, #fff, #e9fffd99 37%, #70e4e633 72%, transparent);
+    animation: tiffanyRipple .5s ease-out both;
+  }
+}
+@keyframes tiffanyTray {
+  from { opacity: 0; transform: translate3d(0,12%,0) scale(.983); }
+}
+@keyframes tiffanyRipple {
+  from { transform: translate3d(-50%,-50%,0) scale(.06); opacity: .9; }
+  to { transform: translate3d(-50%,-50%,0) scale(1.35); opacity: 0; }
+}
+
+/* One clock for the bow, lid and actual phone. Only transform/opacity change. */
+.tiffany-unbox-fx { display: none; }
+#btn-tiffany-replay { margin-top: 9px; }
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]).tiffany-unboxing {
+  --tuf-time: 1500ms;
+  --tuf-ease: cubic-bezier(.16,1,.3,1);
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]).tiffany-quick { --tuf-time: 950ms; }
+#phone.tiffany-priming :is(.tiffany-unbox-fx *,.os-statusbar,.os-home,.os-dock-wrap,.sys-view,.os-appstage,.app-tile),
+#phone.tiffany-priming .hero-widget::after, #phone.tiffany-priming .tiffany-unbox-fx *::after {
+  animation-play-state: paused !important;
+}
+#phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]).tiffany-unboxing #tiffany-unbox-fx {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 94; overflow: hidden; perspective: 1200px; touch-action: manipulation;
+  background: none; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+#tiffany-unbox-fx > * { position: absolute; inset: 0; pointer-events: none; }
+.tuf-lid {
+  --weave: repeating-linear-gradient(42deg,#fff2 0 1px,transparent 1px 3px),
+           repeating-linear-gradient(-42deg,#0666640e 0 1px,transparent 1px 3px);
+  --cloth: linear-gradient(145deg,#7CECE6,#0ABAB5 56%,#09A5A0);
+  background: radial-gradient(ellipse at 18% 7%,#ffffff68,transparent 62%),
+              linear-gradient(120deg,#05525010,transparent 34%,#044a4c1c 83%,#eeffff18),
+              var(--weave), var(--cloth);
+  border: 1px solid #ffffffa6;
+  box-shadow: inset 2px 2px 2px #fff9, inset -2px -3px 3px #044a4d42,
+              inset 0 0 0 5px #fff3, inset 0 0 0 6px #06636624,
+              inset 0 0 35px #065d6024, 0 6px 0 #0A7B79, 0 22px 36px rgba(6,74,76,.34);
+  transform-origin: 50% 25%; overflow: hidden;
+  animation: tufLift var(--tuf-time) cubic-bezier(.45,0,.23,1) both;
+}
+#phone[data-theme="tiffany-dark"] .tuf-lid {
+  --weave: repeating-linear-gradient(93deg,#adf7ff0a 0 1px,transparent 1px 3px,#00142d33 3px 4px,transparent 4px 7px),
+           repeating-linear-gradient(89deg,#9cbace0a 0 1px,transparent 1px 5px);
+  --cloth: linear-gradient(155deg,#09203E,#0D2C52);
+  background: radial-gradient(ellipse at 100% 0%,#19a9a363,transparent 56%),
+              radial-gradient(ellipse at 0% 95%,#0082864f,transparent 47%),
+              linear-gradient(115deg,transparent 18%,#a4d4ea12 37%,transparent 53%),
+              var(--weave), var(--cloth);
+}
+.tuf-ribbon-h, .tuf-ribbon-v {
+  position: absolute; overflow: hidden;
+  background: repeating-linear-gradient(var(--grain),#a6b6c01a 0 1px, transparent 1px 2px),
+    linear-gradient(var(--grain),#becfd2,#fff 3%,#b4c7ce 5%,#f7f9f7 8%,#fffdf7 22%,#dfebef 65%,#fff 92%,#b8c7cf 95%,#fff 97%,#b4ced2);
+  box-shadow: 0 3px 6px #08263630, 0 10px 19px #03263025;
+  animation: tufSlide var(--tuf-time) cubic-bezier(.52,0,.36,1) both;
+}
+.tuf-ribbon-h {
+  --grain: 0deg; --pull: translate3d(-104%,0,0);
+  left: 0; width: 100%; top: calc(50% - 24px); height: 48px;
+}
+.tuf-ribbon-v {
+  --grain: 90deg; --pull: translate3d(0,-104%,0);
+  top: 0; height: 100%; left: calc(50% - 24px); width: 48px;
+}
+.tuf-ribbon-h::after,.tuf-ribbon-v::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(calc(var(--grain) + 108deg),transparent 20%,#63899624 37%,#fff 49%,#9ab2bd30 61%,transparent 80%);
+  animation: tufLustre var(--tuf-time) ease-in-out both;
+}
+.tuf-bow {
+  position: absolute; inset: 0; margin: auto; width: min(88%,390px); height: auto; overflow: visible;
+  filter: drop-shadow(0 3px 2px #09203e38) drop-shadow(0 11px 9px #03263040);
+}
+.tuf-bow > g {
+  --dir: -1; transform-origin: center; transform-box: view-box;
+  animation: tufLoop var(--tuf-time) cubic-bezier(.5,0,.35,1) both;
+}
+.tuf-bow :is(.bow-right,.bow-tail-r) { --dir: 1; }
+.tuf-bow :is(.bow-tail-l,.bow-tail-r) { animation-name: tufTail; }
+.tuf-bow .bow-knot { animation-name: tufKnot; }
+@keyframes tufTail {
+  0% { transform: none; }
+  10% { transform: translate3d(calc(var(--dir) * 3%),1%,0) rotate(calc(var(--dir) * -7deg)); }
+  16% { transform: translate3d(calc(var(--dir) * 2%),0,0); opacity: 1; }
+  34%,100% { transform: translate3d(calc(var(--dir) * 67%),6%,0) rotate(calc(var(--dir) * -39deg)) scaleY(.45); opacity: 0; }
+}
+@keyframes tufLoop {
+  0%,8% { transform: none; }
+  15% { transform: scale(1.04,.92); }
+  24% { transform: translate3d(calc(var(--dir) * 7%),0,0) scale(1.13,.33); opacity: 1; }
+  35%,100% { transform: translate3d(calc(var(--dir) * 68%),0,0) scale(1.18,.12); opacity: 0; }
+}
+@keyframes tufKnot {
+  0%,14% { transform: none; }
+  21% { transform: scale(.86,1.08); opacity: 1; }
+  29%,100% { transform: scale(.24,.65) rotate(-18deg); opacity: 0; }
+}
+@keyframes tufSlide {
+  0%,22% { transform: none; }
+  38%,100% { transform: var(--pull); }
+}
+@keyframes tufLustre {
+  from { transform: var(--pull); }
+  32%,100% { transform: translate3d(40%,40%,0); }
+}
+@keyframes tufLift {
+  0%,34% { transform: none; }
+  62% { transform: translate3d(0,-24%,60px) rotateX(62deg) scale(1.04); opacity: 1; }
+  76%,100% { transform: translate3d(0,-56%,88px) rotateX(83deg) scale(1.05); opacity: 0; }
+}
+.tuf-bloom {
+  background: radial-gradient(ellipse at 50% 57%,#fff9eced, #fffcf6b8 14%,#a6f8ed66 37%,transparent 72%);
+  animation: tufBloom var(--tuf-time) ease-out both;
+}
+.tuf-bloom i {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: #fffefa; box-shadow: 0 0 5px 2px #fff5dc, 0 0 11px 3px #77ffff99;
+  animation: tufDust calc(var(--tuf-time) * .31) ease-out calc(var(--tuf-time) * var(--at)) both;
+}
+.tuf-bloom i:nth-child(1) { left: 9%; top: 65%; --at: .47; }
+.tuf-bloom i:nth-child(2) { left: 32%; top: 71%; --at: .52; }
+.tuf-bloom i:nth-child(3) { left: 76%; top: 63%; --at: .51; }
+.tuf-bloom i:nth-child(4) { left: 87%; top: 41%; --at: .57; }
+.tuf-bloom i:nth-child(5) { left: 58%; top: 52%; --at: .56; }
+.tuf-bloom i:nth-child(6) { left: 27%; top: 44%; --at: .58; }
+.tuf-bloom i:nth-child(7) { left: 61%; top: 80%; --at: .48; }
+@keyframes tufBloom {
+  0%,38% { opacity: 0; transform: scale(.75); }
+  54% { opacity: .94; }
+  87%,100% { opacity: 0; transform: scale(1.2); }
+}
+@keyframes tufDust {
+  from { opacity: 0; transform: translate3d(-5px,12px,0) scale(.4); }
+  35% { opacity: .78; }
+  to { opacity: 0; transform: translate3d(5px,-55px,0) scale(.65); }
+}
+#phone.tiffany-unboxing :is(.os-statusbar,.os-home:not([inert]),.os-dock-wrap,.sys-view:not([hidden])),
+#phone.tiffany-unboxing:not(.has-sys-view) .os-appstage:not([hidden]) {
+  animation: tufReveal calc(var(--tuf-time) * .48) var(--tuf-ease) calc(var(--tuf-time) * .52) backwards;
+}
+#phone.tiffany-unboxing .hero-widget::after {
+  animation: tufSweep calc(var(--tuf-time) * .38) ease-in-out calc(var(--tuf-time) * .62) both;
+}
+#phone.tiffany-unboxing .app-tile {
+  animation: tufGift calc(var(--tuf-time) * .22) var(--tuf-ease) calc(var(--tuf-time) * .60 + var(--tile-delay,0ms)) backwards;
+}
+@keyframes tufReveal {
+  from { transform: scale(.925) translate3d(0,18px,0); opacity: 0; }
+  to { transform: scale(1) translate3d(0,0,0); opacity: 1; }
+}
+@keyframes tufSweep {
+  from { transform: translate3d(-65%,0,0); opacity: 0; }
+  30%,55% { opacity: 1; }
+  80% { transform: translate3d(65%,0,0); opacity: 0; }
+  81% { opacity: 0; transform: none; }
+  to { opacity: 1; }
+}
+@keyframes tufGift {
+  from { transform: translate3d(0,13px,0) scale(.86); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]), #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"])::after, #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) *, #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) *::before, #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) :is(.hero-widget,.app-tile,.app-icon,.island,.btn,.hw-pill,.dock-btn,.chip,.sys-tab,.vm-act,.hw-emblem,.home-bar,.sb-btn,.sys-back,.an-pill) {
+    transform: none !important;
+  }
+  #phone:is([data-theme="tiffany"],[data-theme="tiffany-dark"]) .tiffany-unbox-fx { display: none !important; }
+}

@@ -1,0 +1,162 @@
+{
+  "$schemaNote": "LINK·OS 家族应用声明式注册清单：enabled=true 自动装入桌面与整机包；enabled=false 且 status='dev' 则暂不打包进 OS，仅在应用商城以「开发中」状态展示。",
+  "apps": [
+    {
+      "id": "toy",
+      "name": "TOY·LINK",
+      "sub": "装置遥控",
+      "enabled": true,
+      "accent": "#c06cc2",
+      "paths": [
+        "E:\\文档\\ChatGPT\\酒馆创作\\跳蛋模拟器\\index.html",
+        "./vendor/toy-link/index.html"
+      ],
+      "vendorSyncPath": "./vendor/toy-link/index.html",
+      "disableSelfUpdate": true,
+      "nativeBar": {
+        "bg": "#fff3f8",
+        "navBg": "#ffe9f2",
+        "ink": "#3a1a2c",
+        "border": "rgba(216,74,140,.35)",
+        "pillBg": "#ffffff"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#f9f4ff\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"22\" cy=\"20\" r=\"14\" fill=\"#e6d2ff\" opacity=\".75\"/><circle cx=\"46\" cy=\"44\" r=\"12\" fill=\"#ffd9e6\" opacity=\".7\"/><path d=\"M19 34 C13 37 11 43 14 48 C17 53 28 53 36 47 C40 44 42 41 44 38\" fill=\"none\" stroke=\"#3a3335\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M19 34 C13 37 11 43 14 48 C17 53 28 53 36 47 C40 44 42 41 44 38\" fill=\"none\" stroke=\"#b66ad0\" stroke-width=\"6\" stroke-linecap=\"round\"/><g transform=\"translate(24 29) rotate(-24)\"><path d=\"M0 -5 C6 -6.5 12 -8.2 19 -8.2 C27 -8.2 31 -4.5 31 0 C31 4.5 27 8.2 19 8.2 C12 8.2 6 6.5 0 5 Z\" fill=\"#c073da\" stroke=\"#3a3335\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M-5 -4.8 Q-6 0 -5 4.8 L1.5 5.2 Q2.5 0 1.5 -5.2 Z\" fill=\"#f3d6a4\" stroke=\"#3a3335\" stroke-width=\"1.8\"/></g><path d=\"M46 14 Q52 17 51 24 M50 11 Q58 15 56 25\" fill=\"none\" stroke=\"#f4789c\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "hypno",
+      "name": "HYPNO·LINK",
+      "sub": "催眠操控",
+      "enabled": true,
+      "accent": "#ff83bc",
+      "paths": [
+        "../催眠模拟器/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#fff4fa",
+        "navBg": "#ffe7f3",
+        "ink": "#341526",
+        "border": "rgba(229,72,143,.35)",
+        "pillBg": "#ffffff"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#fff5fa\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#ffffff\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"none\" stroke=\"#ff94c2\" stroke-width=\"4.2\"/><circle cx=\"32\" cy=\"32\" r=\"11.5\" fill=\"none\" stroke=\"#b8d6fa\" stroke-width=\"3.6\"/><circle cx=\"32\" cy=\"32\" r=\"6.8\" fill=\"#fff\" stroke=\"#3a3335\" stroke-width=\"1.8\"/><path d=\"M32 36.2 C28.8 33.7 26.8 31.6 26.8 29.6 A2.9 2.9 0 0 1 32 28.2 A2.9 2.9 0 0 1 37.2 29.6 C37.2 31.6 35.2 33.7 32 36.2 Z\" fill=\"#f4789c\" stroke=\"#3a3335\" stroke-width=\"1.3\"/><path d=\"M12 13 L14 10 L16 13 L19 15 L16 17 L14 20 L12 17 L9 15 Z\" fill=\"#4b93c9\"/></svg>"
+    },
+    {
+      "id": "spank",
+      "name": "SPANK·LINK",
+      "sub": "丝绒皮革",
+      "enabled": true,
+      "accent": "#e13b67",
+      "paths": [
+        "../打屁股模拟器/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#180810",
+        "navBg": "#220b16",
+        "ink": "#f7edf0",
+        "border": "rgba(223,192,146,.35)",
+        "pillBg": "#2e101e"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#fff5f7\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"44\" cy=\"20\" r=\"14\" fill=\"#ffd9e3\" opacity=\".8\"/><circle cx=\"20\" cy=\"44\" r=\"11\" fill=\"#d8ecff\" opacity=\".75\"/><path d=\"M14 50 L25 39\" stroke=\"#3a3335\" stroke-width=\"8.4\" stroke-linecap=\"round\"/><path d=\"M14 50 L25 39\" stroke=\"#f0c88c\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M23 40 C18 32 23 17 35 14 C46 11 52 18 49 28 C46 40 31 45 23 40 Z\" fill=\"#f26b8f\" stroke=\"#3a3335\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><path d=\"M36.5 30.8 C33.5 28.2 31.5 26 31.5 24 A2.9 2.9 0 0 1 36.5 22.6 A2.9 2.9 0 0 1 41.5 24 C41.5 26 39.5 28.2 36.5 30.8 Z\" fill=\"#fff5f7\" stroke=\"#3a3335\" stroke-width=\"1.6\"/><path d=\"M12 19 L17 22 M15 14 L19 18\" stroke=\"#f29d82\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "fruit",
+      "name": "AKUMA·LINK",
+      "sub": "恶魔果实",
+      "enabled": false,
+      "status": "dev",
+      "statusLabel": "开发中",
+      "statusNote": "能力联动与界面体验打磨中",
+      "accent": "#9d66ff",
+      "paths": [
+        "../恶魔果实/index.html"
+      ],
+      "inlineFruitImages": true,
+      "nativeBar": {
+        "bg": "#e5cca0",
+        "navBg": "#eedbb8",
+        "ink": "#2b180e",
+        "border": "#3a2112",
+        "pillBg": "#fbf3e1"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#f4f7ff\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#d9e8ff\" opacity=\".82\"/><circle cx=\"46\" cy=\"46\" r=\"12\" fill=\"#e6dcff\" opacity=\".75\"/><path d=\"M32 19 C33 10 43 10 40 16\" fill=\"none\" stroke=\"#3a3335\" stroke-width=\"5.2\" stroke-linecap=\"round\"/><path d=\"M32 19 C33 10 43 10 40 16\" fill=\"none\" stroke=\"#f0c05a\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"36\" r=\"17\" fill=\"#9a72f2\" stroke=\"#3a3335\" stroke-width=\"2.3\"/><path d=\"M23 34 a5 5 0 1 1 5 5 a2.8 2.8 0 1 1 -2.8 -2.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><path d=\"M41 33 a4.5 4.5 0 1 0 -4.5 4.5 a2.4 2.4 0 1 0 2.4 -2.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"45\" r=\"3.2\" fill=\"#f4789c\" stroke=\"#3a3335\" stroke-width=\"1.4\"/></svg>"
+    },
+    {
+      "id": "sleep",
+      "name": "SLEEP·LINK",
+      "sub": "晚安助眠",
+      "enabled": true,
+      "accent": "#5c8ec2",
+      "paths": [
+        "../tavern-lullaby/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#f4e5cd",
+        "navBg": "#fbf1e1",
+        "ink": "#463127",
+        "border": "#50392e",
+        "pillBg": "#fffaf0"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#f1f8ff\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"44\" cy=\"18\" r=\"13\" fill=\"#c7e0fc\" opacity=\".82\"/><path d=\"M39 14 A14 14 0 1 0 50 34 A11 11 0 1 1 39 14 Z\" fill=\"#ffd98a\" stroke=\"#3a3335\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M14 45 C10 45 9 38 14 37 C15 32 23 31 26 35 C30 33 36 36 35 41 C39 42 38 48 33 48 L16 48 C13 48 12 45 14 45 Z\" fill=\"#ffffff\" stroke=\"#3a3335\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M44 41 L51 41 L44 48 L51 48\" fill=\"none\" stroke=\"#4b93c9\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"20\" r=\"3\" fill=\"#f4789c\" stroke=\"#3a3335\" stroke-width=\"1.4\"/></svg>"
+    },
+    {
+      "id": "fm",
+      "name": "FM·LINK",
+      "sub": "真实调频电台",
+      "enabled": true,
+      "accent": "#d96c35",
+      "paths": [
+        "../FM收音机/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#f6efe2",
+        "navBg": "#fbf5e9",
+        "ink": "#3b2d26",
+        "border": "#3b2d26",
+        "pillBg": "#fffbf3"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#fff7ec\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"20\" cy=\"19\" r=\"13\" fill=\"#ffe0be\" opacity=\".8\"/><circle cx=\"46\" cy=\"46\" r=\"11\" fill=\"#cce4ff\" opacity=\".75\"/><line x1=\"19\" y1=\"23\" x2=\"44\" y2=\"12\" stroke=\"#3a3335\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"11.6\" r=\"2.4\" fill=\"#f4789c\" stroke=\"#3a3335\" stroke-width=\"1.4\"/><rect x=\"12\" y=\"22\" width=\"40\" height=\"28\" rx=\"8\" fill=\"#ffffff\" stroke=\"#3a3335\" stroke-width=\"2.3\"/><rect x=\"16\" y=\"26\" width=\"32\" height=\"9\" rx=\"3\" fill=\"#2a221d\" stroke=\"#3a3335\" stroke-width=\"1.5\"/><line x1=\"19\" y1=\"30.5\" x2=\"45\" y2=\"30.5\" stroke=\"#ffd082\" stroke-width=\"1.6\" stroke-dasharray=\"2 2\"/><rect x=\"29\" y=\"27.2\" width=\"2.6\" height=\"6.6\" rx=\"1\" fill=\"#e8743b\"/><circle cx=\"22.5\" cy=\"42\" r=\"4.8\" fill=\"#f4ead8\" stroke=\"#3a3335\" stroke-width=\"1.7\"/><circle cx=\"22.5\" cy=\"42\" r=\"1.5\" fill=\"#3a3335\"/><circle cx=\"41.5\" cy=\"42\" r=\"5\" fill=\"#e8743b\" stroke=\"#3a3335\" stroke-width=\"1.8\"/><line x1=\"41.5\" y1=\"42\" x2=\"44\" y2=\"39.5\" stroke=\"#ffffff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "tv",
+      "name": "TV·LINK",
+      "sub": "电视与隐秘监控",
+      "enabled": false,
+      "status": "dev",
+      "statusLabel": "开发中",
+      "statusNote": "频道切换与监控互动打磨中",
+      "accent": "#2e84b8",
+      "paths": [
+        "../电视监控/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#f2efe6",
+        "navBg": "#f8f5ee",
+        "ink": "#2c3138",
+        "border": "#2c3138",
+        "pillBg": "#fffdf8"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#f2f8ff\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"19\" cy=\"18\" r=\"13\" fill=\"#cfe7ff\" opacity=\".82\"/><circle cx=\"46\" cy=\"46\" r=\"12\" fill=\"#cef3df\" opacity=\".78\"/><line x1=\"25\" y1=\"21\" x2=\"17\" y2=\"11\" stroke=\"#3a3335\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"21\" x2=\"47\" y2=\"11\" stroke=\"#3a3335\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"11\" r=\"2.2\" fill=\"#4b93c9\" stroke=\"#3a3335\" stroke-width=\"1.3\"/><circle cx=\"47\" cy=\"11\" r=\"2.2\" fill=\"#f4789c\" stroke=\"#3a3335\" stroke-width=\"1.3\"/><rect x=\"12\" y=\"21\" width=\"40\" height=\"28\" rx=\"8\" fill=\"#ffffff\" stroke=\"#3a3335\" stroke-width=\"2.3\"/><rect x=\"16\" y=\"25\" width=\"24\" height=\"20\" rx=\"4.5\" fill=\"#10201a\" stroke=\"#3a3335\" stroke-width=\"1.6\"/><line x1=\"19\" y1=\"32\" x2=\"37\" y2=\"32\" stroke=\"#56e39f\" stroke-width=\"1.6\" opacity=\".75\"/><line x1=\"19\" y1=\"38\" x2=\"33\" y2=\"38\" stroke=\"#56b4e6\" stroke-width=\"1.5\" opacity=\".65\"/><circle cx=\"20.5\" cy=\"28.5\" r=\"2\" fill=\"#ff556e\"/><circle cx=\"45.5\" cy=\"30\" r=\"3\" fill=\"#4b93c9\" stroke=\"#3a3335\" stroke-width=\"1.5\"/><circle cx=\"45.5\" cy=\"39.5\" r=\"3\" fill=\"#e6f2ff\" stroke=\"#3a3335\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "edge",
+      "name": "EDGE·LINK",
+      "sub": "甜心寸止仪",
+      "enabled": false,
+      "status": "dev",
+      "statusLabel": "开发中",
+      "statusNote": "寸止节奏与核心玩法打磨中",
+      "accent": "#f26b98",
+      "paths": [
+        "../寸止模拟器/index.html"
+      ],
+      "nativeBar": {
+        "bg": "#fff6fa",
+        "navBg": "#fff2f7",
+        "ink": "#4a2b36",
+        "border": "#52323d",
+        "pillBg": "#ffffff"
+      },
+      "iconSvg": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"16\" fill=\"#fff5f8\" stroke=\"#3a3335\" stroke-width=\"2.2\"/><circle cx=\"19\" cy=\"18\" r=\"13\" fill=\"#ffd8e4\" opacity=\".85\"/><circle cx=\"46\" cy=\"46\" r=\"12\" fill=\"#fff0c2\" opacity=\".82\"/><rect x=\"21\" y=\"11\" width=\"22\" height=\"42\" rx=\"10\" fill=\"#ffffff\" stroke=\"#3a3335\" stroke-width=\"2.3\"/><circle cx=\"32\" cy=\"21\" r=\"4.6\" fill=\"#ff4d6d\" stroke=\"#3a3335\" stroke-width=\"1.6\"/><circle cx=\"32\" cy=\"32\" r=\"4.6\" fill=\"#f5bd42\" stroke=\"#3a3335\" stroke-width=\"1.6\"/><circle cx=\"32\" cy=\"43\" r=\"4.6\" fill=\"#35c97a\" stroke=\"#3a3335\" stroke-width=\"1.6\"/><path d=\"M48 16 L51 12 L52 17 L56 18 L51 20\" fill=\"none\" stroke=\"#e63960\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    }
+  ]
+}
