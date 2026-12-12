@@ -2207,10 +2207,13 @@ function LINKOS_KERNEL_INIT(ENV) {
     clearTimeout(unboxTimer);
     if (unboxFrame !== null) WIN.cancelAnimationFrame(unboxFrame);
     unboxFrame = null;
-    $('#phone').classList.remove('tiffany-unboxing', 'tiffany-quick', 'tiffany-priming');
+    var phF = $('#phone');
+    phF.classList.remove('tiffany-unboxing', 'tiffany-quick', 'tiffany-priming');
+    if (phF.style && phF.style.removeProperty) phF.style.removeProperty('--tuf-time');
   }
 
-  function playTiffanyUnbox(mode) {
+  // ms（可选）：这一次放多久（毫秒），给宿主用，比如狸猫机第一次打开时放 3 秒；不给就是原来的完整档 1.5 秒 / 快档 0.95 秒
+  function playTiffanyUnbox(mode, ms) {
     if (!motionEnabled || !isTiffany() || (motionQuery && motionQuery.matches)) return;
     var ph = $('#phone'), quick = mode === 'quick';
     var replaying = ph.classList.contains('tiffany-unboxing');
@@ -2226,6 +2229,8 @@ function LINKOS_KERNEL_INIT(ENV) {
     });
     ph.classList.toggle('tiffany-quick', quick);
     ph.classList.add('tiffany-unboxing');
+    ms = +ms > 0 ? Math.min(+ms, 10000) : 0;
+    if (ms && ph.style && ph.style.setProperty) ph.style.setProperty('--tuf-time', ms + 'ms');
     if (replaying && ph.getAnimations) {
       ph.getAnimations({ subtree: true }).forEach(function (a) {
         if (/^tuf/.test(a.animationName)) a.currentTime = 0;
@@ -2236,7 +2241,7 @@ function LINKOS_KERNEL_INIT(ENV) {
       unboxFrame = null;
       ph.classList.remove('tiffany-priming');
       // Backstop for hosts that hide the shell before animationend.
-      unboxTimer = setTimeout(finishTiffanyUnbox, quick ? 1000 : 1550);
+      unboxTimer = setTimeout(finishTiffanyUnbox, ms ? ms + 50 : (quick ? 1000 : 1550));
     }
     if (warmedUp) startClock();
     else {

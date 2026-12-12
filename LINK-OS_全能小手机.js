@@ -166,11 +166,16 @@ var LINKOS_TIFFANY_ASSETS = {
   }
   var bootSpoken = false;
   function tiffanyBall() { return ballPref.theme === "tiffany" || ballPref.theme === "tiffany-dark"; }
+  var unboxedOnce = false;
+  // 宿主（比如狸猫机）可以在载入前设 window.__LINK_OS_HOST_OPTS__ = { unbox: "first", unboxMs: 3000 }：
+  //   unbox "first" = 只在这一页第一次打开时放完整版开箱；unboxMs = 放多久（毫秒）。不设就照旧：每次打开放快档。
+  function hostOpts() { try { return window.__LINK_OS_HOST_OPTS__ || {}; } catch (e) { return {}; } }
   function open() {
-    var opening = !opened;
+    var opening = !opened, ho = hostOpts();
     opened = true; applyOpen();
     if (opening && tiffanyBall() && osApi && osApi.playTiffanyUnbox) {
-      osApi.playTiffanyUnbox("quick");
+      if (ho.unbox === "first") { if (!unboxedOnce) { unboxedOnce = true; osApi.playTiffanyUnbox("cinema", ho.unboxMs); } }
+      else osApi.playTiffanyUnbox("quick", ho.unboxMs);
     }
     if (!bootSpoken) { bootSpoken = true; try { if (osApi && osApi.playPrompt) osApi.playPrompt("boot"); } catch (e) {} }
   }
@@ -18001,7 +18006,14 @@ var __LINK_OS_BUNDLED_APPS__ = [
     { id: 'soma_vapor', freq: 102.2, name: 'SomaFM · Vaporwaves 复古蒸汽波', genre: 'Vaporwave / Retro', country: 'US', url: 'https://ice1.somafm.com/vaporwaves-128-mp3', backup: 'https://ice2.somafm.com/vaporwaves-128-mp3', cors: true, builtin: true },
     { id: 'nightride', freq: 104.5, name: 'Nightride FM · 午夜合成器', genre: 'Synthwave / Night', country: 'EU', url: 'https://stream.nightride.fm/nightride.mp3', cors: true, builtin: true },
     { id: 'swiss_jazz', freq: 106.1, name: 'Radio Swiss Jazz · 瑞士经典爵士', genre: 'Classic Jazz', country: 'CH', url: 'https://stream.srg-ssr.ch/m/rsj/mp3_128', builtin: true },
-    { id: 'swiss_cls', freq: 107.3, name: 'Radio Swiss Classic · 古典夜曲', genre: 'Classical', country: 'CH', url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', builtin: true }
+    { id: 'swiss_cls', freq: 107.3, name: 'Radio Swiss Classic · 古典夜曲', genre: 'Classical', country: 'CH', url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128', builtin: true },
+    /* 12-12 Fan：「默认网络电台好无聊，能放几个放歌的进去吗」——加 6 个有人唱的台（12-12 从德国实测都能连上） */
+    { id: 'pop_ufm', freq: 91.1, name: 'UFM100.3 · 新加坡华语流行', genre: 'Mandopop / 华语流行', country: 'SG', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/UFM_1003AAC.aac', cors: true, builtin: true },
+    { id: 'pop_asia', freq: 95.3, name: 'SBS PopAsia · 华语 / 韩流 / 日系流行', genre: 'Asian Pop', country: 'AU', url: 'https://sbs-ice.streamguys1.com/sbs-popasia-sbs-web', cors: true, builtin: true },
+    { id: 'moe_jpop', freq: 97.4, name: 'LISTEN.moe · 日系动漫歌', genre: 'J-Pop / Anime', country: 'JP', url: 'https://listen.moe/fallback', builtin: true },
+    { id: 'moe_kpop', freq: 99.5, name: 'LISTEN.moe · K-Pop 韩流', genre: 'K-Pop', country: 'KR', url: 'https://listen.moe/kpop/fallback', builtin: true },
+    { id: 'hits_now', freq: 103.3, name: 'Aktuelle Hits · 欧美当下热歌', genre: 'Top 40 / Pop', country: 'DE', url: 'https://breakz-2012-high.rautemusik.fm/', cors: true, builtin: true },
+    { id: 'soma_indie', freq: 105.3, name: 'SomaFM · Indie Pop Rocks! 独立流行', genre: 'Indie Pop', country: 'US', url: 'https://ice1.somafm.com/indiepop-128-mp3', backup: 'https://ice2.somafm.com/indiepop-128-mp3', cors: true, builtin: true }
   ];
 
   var RP_CHANNELS = [
@@ -22746,10 +22758,13 @@ function LINKOS_KERNEL_INIT(ENV) {
     clearTimeout(unboxTimer);
     if (unboxFrame !== null) WIN.cancelAnimationFrame(unboxFrame);
     unboxFrame = null;
-    $('#phone').classList.remove('tiffany-unboxing', 'tiffany-quick', 'tiffany-priming');
+    var phF = $('#phone');
+    phF.classList.remove('tiffany-unboxing', 'tiffany-quick', 'tiffany-priming');
+    if (phF.style && phF.style.removeProperty) phF.style.removeProperty('--tuf-time');
   }
 
-  function playTiffanyUnbox(mode) {
+  // ms（可选）：这一次放多久（毫秒），给宿主用，比如狸猫机第一次打开时放 3 秒；不给就是原来的完整档 1.5 秒 / 快档 0.95 秒
+  function playTiffanyUnbox(mode, ms) {
     if (!motionEnabled || !isTiffany() || (motionQuery && motionQuery.matches)) return;
     var ph = $('#phone'), quick = mode === 'quick';
     var replaying = ph.classList.contains('tiffany-unboxing');
@@ -22765,6 +22780,8 @@ function LINKOS_KERNEL_INIT(ENV) {
     });
     ph.classList.toggle('tiffany-quick', quick);
     ph.classList.add('tiffany-unboxing');
+    ms = +ms > 0 ? Math.min(+ms, 10000) : 0;
+    if (ms && ph.style && ph.style.setProperty) ph.style.setProperty('--tuf-time', ms + 'ms');
     if (replaying && ph.getAnimations) {
       ph.getAnimations({ subtree: true }).forEach(function (a) {
         if (/^tuf/.test(a.animationName)) a.currentTime = 0;
@@ -22775,7 +22792,7 @@ function LINKOS_KERNEL_INIT(ENV) {
       unboxFrame = null;
       ph.classList.remove('tiffany-priming');
       // Backstop for hosts that hide the shell before animationend.
-      unboxTimer = setTimeout(finishTiffanyUnbox, quick ? 1000 : 1550);
+      unboxTimer = setTimeout(finishTiffanyUnbox, ms ? ms + 50 : (quick ? 1000 : 1550));
     }
     if (warmedUp) startClock();
     else {

@@ -427,7 +427,8 @@ function createKernelTestHarness(opts) {
       assert(unbox[0].includes('class="' + part + '"') && jsBundle.includes(part), '缺少开箱组件 ' + part);
     }
     assert(!/data:image\/png/i.test(unbox[0] + osCss), '开箱与主题样式不得新增 PNG');
-    assert(jsBundle.includes('osApi.playTiffanyUnbox("quick")'), '悬浮球未接入快速开箱');
+    assert(jsBundle.includes('osApi.playTiffanyUnbox("quick"'), '悬浮球未接入快速开箱');
+    assert(jsBundle.includes('osApi.playTiffanyUnbox("cinema", ho.unboxMs)'), '宿主「只在第一次打开时放开箱」没接上');
     assert.strictEqual(typeof h.api.playTiffanyUnbox, 'function');
     assert.doesNotThrow(() => h.api.playTiffanyUnbox('quick'));
     assert(!h.idMap.phone.classList.contains('tiffany-unboxing'));
